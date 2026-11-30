@@ -133,6 +133,25 @@
   <link rel="stylesheet" href="assets/css/altai-refresh.css?v=3.4">
   <link rel="stylesheet" href="assets/css/bot-vs-vera.css?v=1.1">
   <style id="cfg-custom-styles">
+    .cfg-tariff-pay {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(16, 185, 129, 0.25);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 72px;
+      width: 100%;
+      overflow: hidden;
+      cursor: default;
+    }
+    .cfg-tariff-pay iframe {
+      max-width: 100% !important;
+      border: 0 !important;
+      display: block !important;
+      margin: 0 auto !important;
+      background: transparent !important;
+    }
     #constructor .cfg-tariff-card {
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -4057,7 +4076,7 @@
               <span class="bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-700 bg-clip-text text-transparent font-extrabold">Вера сама ведет CRM</span>: мгновенно фиксирует контакты, историю переписки и готовые заявки в Битрикс24, amoCRM или любой другой системе
             </div>
             <div class="text-sm sm:text-[15px] text-slate-700 leading-relaxed font-inter">
-              <span class="bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-700 bg-clip-text text-transparent font-extrabold">Вера формирует подробный отчёт за день</span>: только спросите: «Вера, сколько клиентов сегодня написало и что они спрашивали?» — и через 30 секунд у вас уже будет готовый отчёт
+              <span class="bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-700 bg-clip-text text-transparent font-extrabold">Вера формирует подробный отчёт за день</span>: только спросите: «Вера, сколько клиентов сегодня написало и что они спрашивали?» - и через 30 секунд у вас уже будет готовый отчёт
             </div>
           </div>
         </div>
@@ -4100,6 +4119,9 @@
                   <span class="font-bold text-slate-800 tabular-nums">4&nbsp;000&nbsp;₽</span>
                 </div>
               </div>
+              <div class="cfg-tariff-pay">
+                <script type="text/javascript" src="https://auth.robokassa.ru/Merchant/PaymentForm/FormSS.js?EncodedInvoiceId=y3nq1Engm0CGYlhdc7_OzA"></script>
+              </div>
             </div>
           </div>
 
@@ -4138,6 +4160,9 @@
                   <span>Пакет +1 000 сообщ.</span>
                   <span class="font-bold text-slate-800 tabular-nums">2&nbsp;500&nbsp;₽</span>
                 </div>
+              </div>
+              <div class="cfg-tariff-pay">
+                <script type="text/javascript" src="https://auth.robokassa.ru/Merchant/PaymentForm/FormSS.js?EncodedInvoiceId=xsAq_zPx606sK4pwaykCrQ"></script>
               </div>
             </div>
           </div>
@@ -4178,6 +4203,9 @@
                   <span class="font-bold text-slate-800 tabular-nums">2&nbsp;000&nbsp;₽</span>
                 </div>
               </div>
+              <div class="cfg-tariff-pay">
+                <script type="text/javascript" src="https://auth.robokassa.ru/Merchant/PaymentForm/FormSS.js?EncodedInvoiceId=j2J5OwXa7USF185Ou_-dQA"></script>
+              </div>
             </div>
           </div>
 
@@ -4216,6 +4244,9 @@
                   <span>Пакет +1 000 сообщ.</span>
                   <span class="font-bold text-slate-800 tabular-nums">1&nbsp;500&nbsp;₽</span>
                 </div>
+              </div>
+              <div class="cfg-tariff-pay">
+                <script type="text/javascript" src="https://auth.robokassa.ru/Merchant/PaymentForm/FormSS.js?EncodedInvoiceId=9oNyUyDe1UyYoXkKrmgXUw"></script>
               </div>
             </div>
           </div>
@@ -5056,18 +5087,23 @@
             </div>
             <ul class="space-y-1 text-xs text-slate-400 flex flex-col items-center md:items-start">
               <li>
-                <a href="files/1__Публичная_оферта_Altai_Optima.docx" download class="text-slate-400 hover:text-slate-600 hover:underline transition-colors block py-0.5">
+                <a href="oferta.html" class="text-slate-400 hover:text-slate-600 hover:underline transition-colors block py-0.5">
                   Публичная оферта
                 </a>
               </li>
               <li>
-                <a href="files/2__Пользовательское_соглашение_Altai_Optima.docx" download class="text-slate-400 hover:text-slate-600 hover:underline transition-colors block py-0.5">
+                <a href="privacy.html" class="text-slate-400 hover:text-slate-600 hover:underline transition-colors block py-0.5">
+                  Политика конфиденциальности
+                </a>
+              </li>
+              <li>
+                <a href="terms.html" class="text-slate-400 hover:text-slate-600 hover:underline transition-colors block py-0.5">
                   Пользовательское соглашение
                 </a>
               </li>
               <li>
-                <a href="files/3__Политика_обработки_персональных_данных.docx" download class="text-slate-400 hover:text-slate-600 hover:underline transition-colors block py-0.5">
-                  Политика обработки персональных данных
+                <a href="payment-terms.html" class="text-slate-400 hover:text-slate-600 hover:underline transition-colors block py-0.5">
+                  Условия оплаты и возврата
                 </a>
               </li>
               <li>
@@ -5102,7 +5138,7 @@
 
           <!-- Правая нижняя часть: Реквизиты компании -->
           <div class="text-[11.5px] text-slate-400 leading-relaxed text-center md:text-right">
-            <span class="font-medium text-slate-500">Реквизиты:</span> ИП Жалилова Алина Наильевна · <span class="font-mono text-slate-400">ИНН 301725020276</span>
+            <span class="font-medium text-slate-500">Реквизиты:</span> ИП Жалилова Алина Наильевна · <span class="font-mono text-slate-400">ИНН 301725020276</span> · <span class="font-mono text-slate-400">ОГРНИП 322774600314630</span>
           </div>
         </div>
 
