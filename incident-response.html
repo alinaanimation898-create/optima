@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Регламент реагирования на инциденты с персональными данными | Altai Optima</title>
+  <meta name="description" content="Регламент реагирования на инциденты с персональными данными сервиса Altai Optima">
+  <link rel="canonical" href="https://optima.altaiweb.online/incident-response.html">
+  <meta name="robots" content="index, follow">
+
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#CEE5F6">
+
+  <!-- Tailwind CSS & Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            inter: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            benzin: ['Benzin', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preload" href="Benzin-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=4.8">
+  <link rel="stylesheet" href="assets/css/altai-refresh.css?v=3.4">
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(206, 229, 246, 0.5) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(206, 229, 246, 0.3) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+    .legal-table th, .legal-table td {
+      padding: 10px 14px;
+      border: 1px solid #e2e8f0;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .legal-table th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body class="selection:bg-sky-200 selection:text-sky-950 min-h-screen flex flex-col font-inter text-slate-800">
+
+  <!-- ШАПКА -->
+  <header class="w-full bg-white/80 backdrop-blur-xl border-b border-sky-100/80 sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2 group transition-transform hover:scale-105" title="На главную Altai Optima">
+        <img src="brand_logo.webp" alt="ALTAI OPTIMA" class="h-6 sm:h-7 w-auto object-contain" loading="eager">
+      </a>
+      <div class="flex items-center gap-3 text-xs sm:text-sm font-medium">
+        <a href="https://t.me/altaioptima" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sky-700 hover:text-sky-900 bg-sky-50 hover:bg-sky-100 border border-sky-200/60 px-3 py-1.5 rounded-full transition-all">
+          <svg class="w-4 h-4 text-[#229ED9] fill-current" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+          </svg>
+          <span class="hidden sm:inline">Поддержка в</span> Telegram
+        </a>
+        <a href="/" class="text-slate-600 hover:text-sky-700 transition-colors">
+          Главная →
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- КОНТЕНТ -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <div class="bg-white/95 backdrop-blur-xl rounded-3xl border border-sky-100 shadow-sm p-6 sm:p-10 text-left">
+      
+<h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-benzin tracking-tight uppercase leading-tight mb-2">
+  РЕГЛАМЕНТ РЕАГИРОВАНИЯ НА ИНЦИДЕНТЫ С ПЕРСОНАЛЬНЫМИ ДАННЫМИ
+</h1>
+<p class="text-sm text-slate-500 font-medium mb-6 pb-4 border-b border-slate-200">
+  Внутренний документ. Редакция от 30 ноября 2026 г.
+</p>
+
+<h2 class="text-lg sm:text-xl font-bold text-slate-900 font-benzin mt-6 mb-3">1. НАЗНАЧЕНИЕ</h2>
+<p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3">
+  <strong class="text-slate-900">1.1.</strong> Регламент определяет порядок действий Индивидуальный предприниматель Жалилова Алина Наильевна (далее - «Оператор») при утечке или ином неправомерном доступе к персональным данным, а также при подозрении на такой инцидент.
+</p>
+<p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3">
+  <strong class="text-slate-900">1.2.</strong> Инцидентом считается неправомерная или случайная передача, предоставление, распространение или доступ к персональным данным, повлекшие нарушение прав субъектов (ч. 3.1 ст. 21 Федерального закона № 152-ФЗ). Примеры: взлом сервера или аккаунта, потеря устройства с данными, ошибочная отправка таблицы заявок, утечка ключей доступа, компрометация учётной записи CRM, сбой, открывший доступ к чужим диалогам.
+</p>
+
+<h2 class="text-lg sm:text-xl font-bold text-slate-900 font-benzin mt-8 mb-3">2. РОЛИ</h2>
+<div class="overflow-x-auto my-4">
+  <table class="w-full legal-table text-left border-collapse border border-slate-200">
+    <thead>
+      <tr>
+        <th class="w-1/3">Роль</th>
+        <th>Кто и за что отвечает</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="font-semibold text-slate-900">Ответственный за организацию обработки ПДн</td>
+        <td>Жалилова А.Н. Принимает решение об уведомлении, подписывает и направляет уведомления, общается с Роскомнадзором и заказчиками</td>
+      </tr>
+      <tr>
+        <td class="font-semibold text-slate-900">Технический руководитель</td>
+        <td>Давид (соучредитель, разработка). Локализует инцидент, собирает технические данные, отзывает ключи, восстанавливает работу, готовит технический отчёт</td>
+      </tr>
+      <tr>
+        <td class="font-semibold text-slate-900">Любой сотрудник, партнёр, подрядчик</td>
+        <td>Немедленно сообщает о подозрении на инцидент ответственному (Telegram @altaioptima или optima@altaiweb.online)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 class="text-lg sm:text-xl font-bold text-slate-900 font-benzin mt-8 mb-3">3. ПОРЯДОК ДЕЙСТВИЙ И СРОКИ</h2>
+<div class="overflow-x-auto my-4">
+  <table class="w-full legal-table text-left border-collapse border border-slate-200">
+    <thead>
+      <tr>
+        <th class="w-1/4">Срок</th>
+        <th class="w-1/4">Действие</th>
+        <th>Содержание</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="font-bold text-emerald-800">Сразу</td>
+        <td class="font-semibold text-slate-900">Фиксация и локализация</td>
+        <td>Записать время обнаружения, источник сообщения. Отключить скомпрометированные доступы, сменить пароли и ключи (в том числе ключи API и токены ботов), закрыть уязвимость, при необходимости приостановить затронутый сервис. Сохранить журналы, ничего не удаляя</td>
+      </tr>
+      <tr>
+        <td class="font-semibold text-slate-800">В течение 4 часов</td>
+        <td class="font-semibold text-slate-900">Первичная оценка</td>
+        <td>Какие данные затронуты, чьи (посетители сайта, партнёры, клиенты заказчиков), примерный объём, есть ли данные граждан РФ, продолжается ли утечка</td>
+      </tr>
+      <tr>
+        <td class="font-semibold text-sky-800">В течение 24 часов с момента обнаружения</td>
+        <td class="font-semibold text-slate-900">Уведомление Роскомнадзора</td>
+        <td>Направить первичное уведомление: о произошедшем инциденте, предполагаемых причинах и вреде правам субъектов, принятых мерах, контактных данных лица, уполномоченного на взаимодействие с Роскомнадзором</td>
+      </tr>
+      <tr>
+        <td class="font-semibold text-slate-800">Без промедления (до 3 раб. дней)</td>
+        <td class="font-semibold text-slate-900">Уведомление заказчиков</td>
+        <td>Если затронуты данные клиентов заказчиков, письменно уведомить заказчика-оператора: что произошло, какие данные, какие меры приняты, контакт для вопросов (оферта п. 12.8)</td>
+      </tr>
+      <tr>
+        <td class="font-semibold text-sky-800">В течение 72 часов с момента обнаружения</td>
+        <td class="font-semibold text-slate-900">Итоги расследования</td>
+        <td>Направить в Роскомнадзор дополнительное уведомление о результатах внутреннего расследования и о лицах, действия которых стали причиной</td>
+      </tr>
+      <tr>
+        <td class="font-semibold text-slate-800">После закрытия</td>
+        <td class="font-semibold text-slate-900">Разбор и меры</td>
+        <td>Оформить акт расследования, назначить исправляющие меры, обновить Положение о мерах защиты, при необходимости сообщить затронутым субъектам</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 class="text-lg sm:text-xl font-bold text-slate-900 font-benzin mt-8 mb-3">4. ЖУРНАЛ ИНЦИДЕНТОВ</h2>
+<p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3">
+  <strong class="text-slate-900">4.1.</strong> Каждый инцидент и подозрение на него записывается в журнал: дата и время обнаружения, кто обнаружил, описание, затронутые данные и субъекты, принятые меры, даты и номера направленных уведомлений, итог. Журнал хранится не менее 3 лет.
+</p>
+
+<h2 class="text-lg sm:text-xl font-bold text-slate-900 font-benzin mt-8 mb-3">5. ЧЕК-ЛИСТ ДЛЯ УВЕДОМЛЕНИЯ</h2>
+<p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3">
+  <strong class="text-slate-900">5.1.</strong> Подготовьте заранее: наименование и реквизиты оператора, номер в реестре операторов, описание инцидента и время, категории и примерное число субъектов, предполагаемые причины, возможный вред, принятые меры, контакт ответственного, описание лиц, чьи действия привели к инциденту (для второго уведомления).
+</p>
+<p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3">
+  <strong class="text-slate-900">5.2.</strong> Уведомления направляются через форму на портале Роскомнадзора pd.rkn.gov.ru. Актуальный порядок и формы проверяйте на портале перед отправкой.
+</p>
+
+<h2 class="text-lg sm:text-xl font-bold text-slate-900 font-benzin mt-8 mb-3">6. ОБУЧЕНИЕ</h2>
+<p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3">
+  <strong class="text-slate-900">6.1.</strong> Регламент доводится до всех участников, имеющих доступ к данным (соучредители, подрядчики, партнёры с доступом к кабинетам). Проверка готовности (учебная тревога) проводится не реже одного раза в год.
+</p>
+
+<div class="mt-8 pt-6 border-t border-slate-200 space-y-1.5 text-xs text-slate-600">
+  <div class="font-bold text-slate-900 text-sm mb-2">РЕКВИЗИТЫ ОПЕРАТОРА</div>
+  <div>Индивидуальный предприниматель Жалилова Алина Наильевна</div>
+  <div>Юридический адрес: 108811, г. Москва, пос. Московский, ул. Лаптева, д. 8, корп. 3, кв. 53</div>
+  <div>Фактический адрес: 115191, г. Москва, ул. Городская, д. 8</div>
+  <div>ИНН: 301725020276 • ОГРНИП: 322774600314630 • ОКПО: 2015473386</div>
+  <div>Электронная почта: <a href="mailto:optima@altaiweb.online" class="text-sky-600 underline">optima@altaiweb.online</a></div>
+</div>
+
+    </div>
+  </main>
+
+  <!-- ФУТЕР -->
+  <footer class="w-full border-t border-sky-100/80 bg-white/60 py-8 text-xs text-slate-500 font-inter mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <div class="font-semibold text-slate-700">© 2026 Altai Optima. Все права защищены.</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">ИП Жалилова Алина Наильевна • ИНН 301725020276 • ОГРНИП 322774600314630</div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-2 text-xs text-slate-500">
+        <a href="oferta.html" class="hover:text-sky-600 transition-colors font-medium text-slate-700">Оферта</a>
+        <span>•</span>
+        <a href="privacy.html" class="hover:text-sky-600 transition-colors font-medium text-slate-700">Политика конфиденциальности</a>
+        <span>•</span>
+        <a href="terms.html" class="hover:text-sky-600 transition-colors font-medium text-slate-700">Пользовательское соглашение</a>
+        <span>•</span>
+        <a href="payment-terms.html" class="hover:text-sky-600 transition-colors font-medium text-slate-700">Оплата и возврат</a>
+        <span>•</span>
+        <a href="cookie.html" class="hover:text-sky-600 transition-colors font-medium text-slate-700">Cookie</a>
+        <span>•</span>
+        <a href="/" class="hover:text-sky-600 transition-colors">Главная</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
