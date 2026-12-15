@@ -7,7 +7,8 @@
  *
  * API base: prod by default; `?api=stage` / `?api=local` in the page URL (or options.env) switches to stage / http://localhost:8000.
  * options.endpoint (default '/api/v1/demo/chat') is the path send() posts to; options.storageKey overrides the session key.
- * Errors thrown by send() carry `.status` (429 = rate limit / queue busy) and a Russian `.message`.
+ * Errors thrown by send() carry `.status` (429 = rate limit / queue busy) and a `.message` in the
+ * chat's language: options.lang or chat.setLang('ru' | 'en'), default 'ru'.
  * VeraDemoChat.mount(el, opts) renders a ready-made chat UI; custom layouts use the hooks
  * (onUser / onTyping / onReply / onError) or call send() themselves and use VeraDemoChat.formatText().
  *
@@ -32,6 +33,41 @@ function altaiRefCode() {
     stage: 'https://stage-api.optima.altaiweb.online',
     local: 'http://localhost:8000'
   };
+
+  // Visitor-facing texts of the client. options.lang / chat.setLang() picks the table; Russian is the default.
+  var TEXT = {
+    ru: {
+      notFound: 'Демо не найдено или отключено.',
+      configFailed: 'Не удалось загрузить настройки демо.',
+      busy: 'Сервер временно перегружен или вы пишете слишком часто — подождите минуту.',
+      serverError: 'Ошибка сервера',
+      voiceUnreadable: 'Не удалось прочитать запись. Попробуйте ещё раз или напишите текстом.',
+      voiceTooBig: 'Запись слишком большая. Запишите сообщение покороче или напишите текстом.',
+      voiceLimit: 'Слишком много голосовых сообщений — подождите немного или напишите текстом.',
+      play: 'Воспроизвести', pause: 'Пауза',
+      record: 'Записать голосовое сообщение', cancel: 'Отмена', sendVoice: 'Отправить голосовое сообщение',
+      tooShort: 'Слишком короткое сообщение — запишите ещё раз.',
+      micDenied: 'Нет доступа к микрофону. Разрешите его в настройках браузера или напишите текстом.',
+      micMissing: 'Микрофон не найден. Напишите текстом.',
+      micFailed: 'Не удалось включить запись. Напишите текстом.'
+    },
+    en: {
+      notFound: 'This demo was not found or is switched off.',
+      configFailed: 'Could not load the demo settings.',
+      busy: 'The demo is busy or you are writing too fast. Please wait a minute.',
+      serverError: 'Server error',
+      voiceUnreadable: 'Could not read the recording. Try again or type your message.',
+      voiceTooBig: 'The recording is too large. Record a shorter message or type it.',
+      voiceLimit: 'Too many voice messages. Wait a little or type your message.',
+      play: 'Play', pause: 'Pause',
+      record: 'Record a voice message', cancel: 'Cancel', sendVoice: 'Send the voice message',
+      tooShort: 'The message is too short. Please record it again.',
+      micDenied: 'No access to the microphone. Allow it in the browser settings or type your message.',
+      micMissing: 'No microphone found. Please type your message.',
+      micFailed: 'Could not start recording. Please type your message.'
+    }
+  };
+  function textFor(lang) { return TEXT[lang] || TEXT.ru; }
 
   function detectEnv(explicit) {
     if (explicit === 'stage' || explicit === 'prod' || explicit === 'local') return explicit;
@@ -71,6 +107,7 @@ function altaiRefCode() {
     options = options || {};
     if (!options.tenantId) throw new Error('VeraDemoChat: tenantId is required');
     this.tenantId = options.tenantId;
+    this.setLang(options.lang);
     this.env = detectEnv(options.env);
     this.baseUrl = (options.apiBase || API[this.env]).replace(/\/$/, '');
     this.storageKey = options.storageKey || 'vera_demo_session_' + this.tenantId;
@@ -92,6 +129,8 @@ function altaiRefCode() {
   VeraDemoChat.formatText = formatText;
   VeraDemoChat.escapeHtml = escapeHtml;
 
+  VeraDemoChat.prototype.setLang = function (lang) { this.lang = TEXT[lang] ? lang : 'ru'; this.text = TEXT[this.lang]; };
+
   VeraDemoChat.prototype._setSession = function (id) {
     this.sessionId = id || null;
     if (!this.persistSession) return;
@@ -107,7 +146,7 @@ function altaiRefCode() {
     if (this.config) return this.config;
     var res = await fetch(this.baseUrl + '/api/v1/demo/config?tenant_id=' + encodeURIComponent(this.tenantId));
     if (!res.ok) {
-      var err = new Error(res.status === 404 ? 'Демо не найдено или отключено.' : 'Не удалось загрузить настройки демо.');
+      var err = new Error(res.status === 404 ? this.text.notFound : this.text.configFailed);
       err.status = res.status;
       throw err;
     }
@@ -137,8 +176,8 @@ function altaiRefCode() {
       });
       if (!res.ok) {
         var e = new Error(res.status === 429
-          ? 'Сервер временно перегружен или вы пишете слишком часто — подождите минуту.'
-          : 'Ошибка сервера (' + res.status + ')');
+          ? this.text.busy
+          : this.text.serverError + ' (' + res.status + ')');
         e.status = res.status;
         throw e;
       }
@@ -254,13 +293,15 @@ function altaiRefCode() {
     return self;
   };
 
-  function voiceError(status, detail) {
-    if (detail && typeof detail === 'string') return detail;
-    if (status === 400) return 'Не удалось прочитать запись. Попробуйте ещё раз или напишите текстом.';
-    if (status === 404) return 'Демо не найдено или отключено.';
-    if (status === 413) return 'Запись слишком большая. Запишите сообщение покороче или напишите текстом.';
-    if (status === 429) return 'Слишком много голосовых сообщений — подождите немного или напишите текстом.';
-    return 'Ошибка сервера (' + status + ')';
+  // The core's `detail` is Russian, so only the Russian page shows it.
+  function voiceError(status, detail, lang) {
+    var t = textFor(lang);
+    if (detail && typeof detail === 'string' && lang === 'ru') return detail;
+    if (status === 400) return t.voiceUnreadable;
+    if (status === 404) return t.notFound;
+    if (status === 413) return t.voiceTooBig;
+    if (status === 429) return t.voiceLimit;
+    return t.serverError + ' (' + status + ')';
   }
 
   /** Sends a recorded voice message; resolves with the API response (chat response + transcript). */
@@ -284,7 +325,7 @@ function altaiRefCode() {
       if (!res.ok) {
         var detail = null;
         try { detail = (await res.json()).detail; } catch (e2) {}
-        var e = new Error(voiceError(res.status, detail));
+        var e = new Error(voiceError(res.status, detail, this.lang));
         e.status = res.status;
         throw e;
       }
@@ -315,13 +356,14 @@ function altaiRefCode() {
   var SVG_SEND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>';
 
   /** Play button + duration for the visitor's voice bubble. `prefix` is the CSS class prefix ('dp' or 'vdc'). */
-  VeraDemoChat.createVoicePlayer = function (info, prefix) {
+  VeraDemoChat.createVoicePlayer = function (info, prefix, lang) {
+    var t = textFor(lang);
     var wrap = document.createElement('div');
     wrap.className = prefix + '-voice';
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = prefix + '-voice-play';
-    btn.setAttribute('aria-label', 'Воспроизвести');
+    btn.setAttribute('aria-label', t.play);
     btn.innerHTML = SVG_PLAY;
     var bar = document.createElement('span');
     bar.className = prefix + '-voice-bar';
@@ -334,7 +376,7 @@ function altaiRefCode() {
     wrap.appendChild(btn); wrap.appendChild(bar); wrap.appendChild(dur);
     var audio = null;
     function reset() {
-      btn.innerHTML = SVG_PLAY; btn.setAttribute('aria-label', 'Воспроизвести');
+      btn.innerHTML = SVG_PLAY; btn.setAttribute('aria-label', t.play);
       fill.style.width = '0'; dur.textContent = fmtSecs(total);
     }
     btn.addEventListener('click', function () {
@@ -349,9 +391,9 @@ function altaiRefCode() {
         audio.addEventListener('ended', reset);
       }
       if (audio.paused) {
-        audio.play().then(function () { btn.innerHTML = SVG_PAUSE; btn.setAttribute('aria-label', 'Пауза'); }).catch(function () {});
+        audio.play().then(function () { btn.innerHTML = SVG_PAUSE; btn.setAttribute('aria-label', t.pause); }).catch(function () {});
       } else {
-        audio.pause(); btn.innerHTML = SVG_PLAY; btn.setAttribute('aria-label', 'Воспроизвести');
+        audio.pause(); btn.innerHTML = SVG_PLAY; btn.setAttribute('aria-label', t.play);
       }
     });
     return wrap;
@@ -365,13 +407,14 @@ function altaiRefCode() {
    */
   VeraDemoChat.bindVoice = function (chat, ui) {
     if (!chat.voiceAvailable()) return null;
+    var t = chat.text;
     var p = ui.prefix, form = ui.form, input = ui.input, sendBtn = ui.sendBtn;
 
     var mic = document.createElement('button');
     mic.type = 'button';
     mic.className = p + '-mic';
-    mic.setAttribute('aria-label', 'Записать голосовое сообщение');
-    mic.title = 'Записать голосовое сообщение';
+    mic.setAttribute('aria-label', t.record);
+    mic.title = t.record;
     mic.innerHTML = SVG_MIC;
     form.insertBefore(mic, sendBtn);
 
@@ -379,8 +422,8 @@ function altaiRefCode() {
     bar.className = p + '-rec';
     bar.hidden = true;
     bar.innerHTML = '<span class="' + p + '-rec-dot"></span><span class="' + p + '-rec-time" aria-live="off">0:00</span>' +
-      '<button type="button" class="' + p + '-rec-cancel">Отмена</button>' +
-      '<button type="button" class="' + p + '-rec-send" aria-label="Отправить голосовое сообщение">' + SVG_SEND + '</button>';
+      '<button type="button" class="' + p + '-rec-cancel">' + t.cancel + '</button>' +
+      '<button type="button" class="' + p + '-rec-send" aria-label="' + t.sendVoice + '">' + SVG_SEND + '</button>';
     form.appendChild(bar);
     var timeEl = bar.querySelector('.' + p + '-rec-time');
 
@@ -415,7 +458,7 @@ function altaiRefCode() {
 
     function deliver(result) {
       setRecording(false);
-      if (result.secs < VOICE_MIN_SECS) { showHint('Слишком короткое сообщение — запишите ещё раз.'); return; }
+      if (result.secs < VOICE_MIN_SECS) { showHint(t.tooShort); return; }
       chat.sendVoice(result.blob, result.secs).catch(function () {}).then(sync);
     }
 
@@ -431,11 +474,11 @@ function altaiRefCode() {
       recorder.start().then(function () { setRecording(true); }).catch(function (e) {
         var n = e && e.name;
         if (n === 'NotAllowedError' || n === 'SecurityError' || n === 'PermissionDeniedError') {
-          showHint('Нет доступа к микрофону. Разрешите его в настройках браузера или напишите текстом.');
+          showHint(t.micDenied);
         } else if (n === 'NotFoundError' || n === 'DevicesNotFoundError') {
-          showHint('Микрофон не найден. Напишите текстом.');
+          showHint(t.micMissing);
         } else {
-          showHint('Не удалось включить запись. Напишите текстом.');
+          showHint(t.micFailed);
         }
         setRecording(false);
       });
