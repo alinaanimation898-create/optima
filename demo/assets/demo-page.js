@@ -22,12 +22,13 @@
       ],
       hero: 'Я уже изучила ваш бизнес и готова стать вашим лучшим сотрудником. Объединяю обаяние чуткого эксперта, острый ум и железную цифровую дисциплину. Держу в памяти историю каждого клиента, общаюсь по стандартам флагманского салона и уверенно довожу диалоги до реальных сделок в CRM.',
       noTenant: 'Укажите демо в адресе: ?t=<id>',
-      title: 'Демо ALTAI Optima + ',
+      title: 'Демо ALTAI Optima + ', titleWhite: 'Демо: ',
       placeholder: 'Задайте любой вопрос по продукции, ценам или услугам...',
       sourceOf: function (name) { return 'компании ' + name; },
       noteRole: 'покупателя', role: 'консультант',
       more: 'И это лишь малая часть моих навыков. Напишите мне в чат и давайте пообщаемся поближе. Готова пройти любой стресс-тест.',
       disclaimer: function (source) { return 'Это демо-версия Веры на основе открытых материалов ' + source + '. Для точных ответов во всех сценариях нужна полноценная интеграция от '; },
+      disclaimerWhite: 'Это демо-версия Веры. Для точных ответов во всех сценариях нужна полноценная интеграция.',
       hello: 'Добрый день!', myName: 'Меня зовут Вера',
       note: function (role) { return 'Напишите мне от лица ' + role + ' и проверьте мой профессионализм в деле'; },
       vera: 'Вера', chatLabel: 'Чат с Верой',
@@ -58,12 +59,13 @@
       ],
       hero: 'I have already studied your business and I am ready to become your best employee. I remember every customer, answer with care and precision, and guide conversations to real deals in your CRM.',
       noTenant: 'Add the demo to the address: ?t=<id>',
-      title: 'ALTAI Optima demo + ',
+      title: 'ALTAI Optima demo + ', titleWhite: 'Demo: ',
       placeholder: 'Ask anything about products, prices or services...',
       sourceOf: function (name) { return name; },
       noteRole: 'a customer', role: 'consultant',
       more: 'And that is only a small part of what I can do. Write to me in the chat and let us get to know each other. I am ready for any stress test.',
       disclaimer: function (source) { return 'This is a demo of Vera based on public materials of ' + source + '. Precise answers in every scenario come with a full integration by '; },
+      disclaimerWhite: 'This is a demo of Vera. Precise answers in every scenario come with a full integration.',
       hello: 'Hello!', myName: 'My name is Vera',
       note: function (role) { return 'Write to me as ' + role + ' and put my skills to the test'; },
       vera: 'Vera', chatLabel: 'Chat with Vera',
@@ -221,7 +223,10 @@
     // brands.json "role": Vera's title under her name (default "консультант", e.g. "консьерж").
     var role = lg.role || T.role;
 
-    document.title = T.title + name;
+    // White label (/demo/config, #625): a partner shows the demo under their own brand, so nothing on the page names us.
+    var whiteLabel = cfg.white_label === true;
+
+    document.title = (whiteLabel ? T.titleWhite : T.title) + name;
     root.className = 'dp' + (lg.white_background ? ' dp-white' : '');
     root.style.setProperty('--accent', accent);
     root.style.setProperty('--accent-hover', hover);
@@ -230,8 +235,8 @@
     var info = '<div class="dp-info">' + integrations.map(function (i) {
       return '<p><b>' + esc(i.title) + '</b> <span>' + esc(i.description) + '</span></p>';
     }).join('') + '<p class="dp-small">' + T.more + '</p></div>' +
-      '<p class="dp-disc">' + esc(T.disclaimer(sourceOf)) +
-      '<a href="https://optima.altaiweb.online" target="_blank" rel="noopener noreferrer">ALTAI Optima</a></p>';
+      '<p class="dp-disc">' + (whiteLabel ? esc(T.disclaimerWhite) : esc(T.disclaimer(sourceOf)) +
+      '<a href="https://optima.altaiweb.online" target="_blank" rel="noopener noreferrer">ALTAI Optima</a>') + '</p>';
 
     root.innerHTML =
       '<main class="dp-main">' +
@@ -254,8 +259,8 @@
         '</section>' +
         '<div class="dp-info-mobile">' + info + '</div>' +
       '</main>' +
-      '<footer class="dp-bar"><div>' + (footerLogo ? '<img src="' + esc(footerLogo) + '" alt="' + esc(name) + '">' : '') + '</div>' +
-        '<a href="https://optima.altaiweb.online" target="_blank" rel="noopener noreferrer"><span>powered by</span><b>ALTAI OPTIMA</b></a></footer>';
+      (whiteLabel && !footerLogo ? '' : '<footer class="dp-bar"><div>' + (footerLogo ? '<img src="' + esc(footerLogo) + '" alt="' + esc(name) + '">' : '') + '</div>' +
+        (whiteLabel ? '' : '<a href="https://optima.altaiweb.online" target="_blank" rel="noopener noreferrer"><span>powered by</span><b>ALTAI OPTIMA</b></a>') + '</footer>');
 
     var streams = root.querySelectorAll('.dp-stream'), stream = streams[0], bstream = streams[1] || null;
     var input = root.querySelector('.dp-input'), sendBtn = root.querySelector('.dp-send');
