@@ -840,7 +840,7 @@ html,body{overflow-x:clip}
   footer .logo img{margin:0 auto}
 }
 
-#trial .mw circle,#trial .mw path{fill:#fff}
+#trial .mw circle{fill:#fff}#trial .mw path{stroke:#fff}
 @media(max-width:600px){.badges *{font-size:12px!important;line-height:1.35!important}.badges h3,.badges b{font-size:14px!important}}
 
 /* правки 16 */
@@ -877,6 +877,19 @@ html,body{overflow-x:clip}
   .ww .who{font-size:clamp(22px,2.2vw,30px)!important;line-height:1.15!important;white-space:nowrap;margin:0 0 16px!important}
 }
 .ww>div,.ww>div:last-child{border-bottom:0!important}
+
+/* правки 18 */
+#vera h2 .g{font-size:1.45em}
+.bubble.v{bottom:150px}
+@media(max-width:600px){.bubble.v{bottom:90px}}
+.mw .flow{animation:mwflow 6s linear infinite}
+@keyframes mwflow{to{stroke-dashoffset:-100}}
+.mw .tw{animation:mwtw 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes mwtw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:.95;transform:scale(1.25)}}
+@media(prefers-reduced-motion:reduce){.mw .flow,.mw .tw{animation:none}}
+
+.mw{height:110px!important;top:-20px}
+@media(max-width:600px){.mw{height:80px!important;top:36px!important}}
 </style>
 </head>
 <body>
@@ -1020,7 +1033,7 @@ html,body{overflow-x:clip}
       </div>
       <div class="rv">
         <div class="case-chat" id="talloraChat"></div>
-        <p class="note">Это настоящая Вера Tallora. Спросите про 42 размер или доставку СДЭК</p>
+        <p class="note">Это реальная Вера Tallora. Спросите про 42 размер или доставку СДЭК</p>
       </div>
     </div>
   </div>
@@ -1294,10 +1307,10 @@ window.addEventListener('load',function(){
     var d=document.createElement('div');d.className='nt';var ang=Math.random()*Math.PI*2;d.style.setProperty('--fx',Math.round(Math.cos(ang)*260)+'px');d.style.setProperty('--fy',Math.round(Math.sin(ang)*160)+'px');d.style.setProperty('--fr',Math.round((Math.random()-.5)*16)+'deg');
     d.innerHTML='<div class="ap">'+I[ch]+'</div><div class="nb"><div class="nh"><span>'+ch.toUpperCase()+'</span><time>сейчас</time></div><b>'+nm+'</b><p>'+m[0]+'</p><em>Вера печатает…</em></div>';
     box.insertBefore(d,box.firstChild);
-    setTimeout(function(){var e=d.querySelector('em');e.textContent='✓ Вера: '+m[1];e.classList.add('ok');n++;cnt.textContent=n},700+Math.random()*600);
+    setTimeout(function(){var e=d.querySelector('em');e.textContent='✓ Вера: '+m[1];e.classList.add('ok');n++;cnt.textContent=n},1100+Math.random()*700);
     while(box.children.length>4)box.removeChild(box.lastChild);
   }
-  function loop(){if(!run)return;one();setTimeout(loop,650+Math.random()*700)}
+  function loop(){if(!run)return;one();setTimeout(loop,1400+Math.random()*900)}
   new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!run){run=true;loop()}else if(!v)run=false},{threshold:.15}).observe(box);
 })();
 
@@ -1374,16 +1387,20 @@ async function handleTrialSubmit(e){
   var secs=[].slice.call(document.querySelectorAll('section.rule')).filter(function(s){return !s.hidden});
   var x=0.05,rnd=Math.random;
   secs.forEach(function(sec,i){
-    var nx=(20+rnd()*40)/(sec.clientWidth||1000),W=sec.clientWidth||1000,H=80,pts='',k,N=70;
-    var c1=(.3+rnd()*.7)*W,c2=(.2+rnd()*.8)*W;
+    var nx=(20+rnd()*40)/(sec.clientWidth||1000),W=sec.clientWidth||1000,H=110,pts='',k,N=70;
+    x=.45+rnd()*.45;var c1=(x-.1-rnd()*.15)*W,c2=(.05+rnd()*.25)*W;
+    var dd='',st='',gid='hg'+i;
     for(k=0;k<=N;k++){
-      var t=k/N,px=(1-t)*(1-t)*(1-t)*x*W+3*(1-t)*(1-t)*t*c1+3*(1-t)*t*t*c2+t*t*t*nx*W;
-      var py=t*H+(rnd()-.5)*10,r=(.6+rnd()*1.8).toFixed(1),o=(.25+rnd()*.65).toFixed(2);
-      pts+='<circle cx="'+px.toFixed(0)+'" cy="'+py.toFixed(1)+'" r="'+r+'" fill="#3b82c4" opacity="'+o+'"/>';
-      if(rnd()<.06){var sx=px+(rnd()-.5)*40,sy=py+(rnd()-.5)*20;pts+='<path d="M'+sx+' '+(sy-6)+'L'+(sx+1.2)+' '+(sy-1.2)+'L'+(sx+6)+' '+sy+'L'+(sx+1.2)+' '+(sy+1.2)+'L'+sx+' '+(sy+6)+'L'+(sx-1.2)+' '+(sy+1.2)+'L'+(sx-6)+' '+sy+'L'+(sx-1.2)+' '+(sy-1.2)+'Z" fill="#60b4ee"/>'}
+      var t=k/N,px=(1-t)*(1-t)*(1-t)*x*W+3*(1-t)*(1-t)*t*c1+3*(1-t)*t*t*c2+t*t*t*nx*W,py=10+(H-20)*(t*t*(3-2*t))+Math.sin(t*Math.PI*3+i)*9;
+      dd+=(k?'L':'M')+px.toFixed(1)+' '+py.toFixed(1);
+      if(rnd()<.32){var sx=px+(rnd()-.5)*34,sy=py+(rnd()-.5)*22,r=(.7+rnd()*1.6).toFixed(1);
+        st+='<circle class="tw" cx="'+sx.toFixed(1)+'" cy="'+sy.toFixed(1)+'" r="'+r+'" fill="url(#'+gid+')" style="animation-delay:'+(rnd()*4).toFixed(2)+'s;animation-duration:'+(2.5+rnd()*3).toFixed(2)+'s"/>'}
     }
+    var pts='<defs><linearGradient id="'+gid+'" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="'+W+'" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset=".3" stop-color="#818cf8"/><stop offset=".55" stop-color="#e879f9"/><stop offset=".8" stop-color="#22d3ee"/><stop offset="1" stop-color="#60a5fa"/><animateTransform attributeName="gradientTransform" type="translate" values="-'+W*.4+' 0;'+W*.4+' 0;-'+W*.4+' 0" dur="14s" repeatCount="indefinite"/></linearGradient><filter id="f'+gid+'" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>'
+      +'<path d="'+dd+'" fill="none" stroke="url(#'+gid+')" stroke-width="16" stroke-linecap="round" opacity=".3" filter="url(#f'+gid+')"/>'
+      +'<path class="flow" d="'+dd+'" fill="none" stroke="url(#'+gid+')" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.5 7" opacity=".9"/>'+st;
     var d=document.createElement('div');d.className='mw';d.setAttribute('aria-hidden','true');
-    d.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">'+pts+'</svg>';
+    d.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" style="overflow:visible">'+pts+'</svg>';
     sec.style.position='relative';sec.insertBefore(d,sec.firstChild);x=nx;
   });
 })();
