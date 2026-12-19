@@ -803,6 +803,25 @@ html,body{overflow-x:clip}
 .cab3 h3{white-space:nowrap}
 .trial-grid{align-items:start!important}
 @media(max-width:600px){h2,#winwin h2,.rest h2.h2line{font-size:clamp(22px,6.6vw,30px)!important}.hero h1{font-size:clamp(26px,8vw,36px)!important}.h2line>span{white-space:normal}}
+
+/* мобилка 14 */
+#vera h2 .g{font-size:1.25em}
+.stats b{white-space:nowrap;font-size:clamp(28px,3.2vw,44px)!important}
+.feat{margin-top:40px!important}
+@media(max-width:600px){
+  h2,#winwin h2,.rest h2.h2line{font-size:clamp(26px,7.4vw,32px)!important}
+  .vera .btn{display:flex;justify-content:center;width:100%}
+  .vera .note{text-align:center}
+  section.rule{padding-top:104px!important}
+  .mw{top:20px!important;height:56px!important}
+  .bsr li{grid-template-columns:1fr!important;gap:6px!important}
+  .bsr li>*{grid-column:1!important}
+  .li40>b{grid-row:auto!important;align-self:start!important}
+  .c40{gap:12px}.c40 .case-big{font-size:56px!important}.c40 .case-sub{font-size:15px!important}
+  .case-top{flex-wrap:wrap;gap:8px 14px;margin-bottom:24px}
+  .feat{margin-top:28px!important;gap:22px!important}
+  #channels .marquee{margin-top:28px!important}
+}
 </style>
 </head>
 <body>
@@ -824,7 +843,7 @@ html,body{overflow-x:clip}
 <!-- 1. КОМАНДА: ВСТУПЛЕНИЕ -->
 <section class="hero">
   <div class="wrap">
-    <h1>Лучшая ИИ-команда <span class="g">в&nbsp;Галактике</span></h1>
+    <h1>Лучшая <span class="nw">ИИ-команда</span> <span class="g">в&nbsp;Галактике</span></h1>
     <p class="lead">Забирают рутину у&nbsp;людей и&nbsp;освобождают время на&nbsp;важные задачи</p>
     <div class="lineup">
       <figure class="rv"><img src="assets/images/team/yakov.jpg" width="700" height="840" alt="Яков, ИИ-финансист Altai Optima"><figcaption><b>Яков</b>финансист</figcaption></figure>
@@ -850,13 +869,13 @@ html,body{overflow-x:clip}
       <div class="vera-photo rv">
         <img src="assets/images/ai-prodavec-vera-hero.webp" width="1536" height="2752" alt="Вера, ИИ-продавец Altai Optima, за ноутбуком" style="aspect-ratio:3/5;object-position:center bottom">
         <div class="bubble c"><small>Клиент · 02:14</small>Чем ты круче бота?</div>
-        <div class="bubble v">Бот живёт по&nbsp;кнопкам, а&nbsp;я&nbsp;веду живой диалог и&nbsp;довожу до&nbsp;сделки. Даже ночью и&nbsp;без скриптового занудства)</div>
+        <div class="bubble v"><small>Вера</small>Бот живёт по&nbsp;кнопкам, а&nbsp;я&nbsp;веду живой диалог и&nbsp;довожу до&nbsp;сделки. Даже ночью и&nbsp;без скриптового занудства)</div>
       </div>
       <div>
         <ul class="facts rv">
-          <li><b>Любые интеграции</b>Мессенджеры, соцсети, сайт, amoCRM, Битрикс24, 1С, МойСклад и&nbsp;любой API</li>
-          <li><b>Живой диалог</b>Понимает голосовые до&nbsp;4&nbsp;минут, знает остатки и&nbsp;цены, шлёт фото и&nbsp;PDF</li>
-          <li><b>Вся воронка</b>Пишет первой, напоминает о&nbsp;бронях, закрывает на&nbsp;повторные покупки</li>
+          <li><b class="gtxt">Любые интеграции</b>Мессенджеры, соцсети, сайт, amoCRM, Битрикс24, 1С, МойСклад и&nbsp;любой API</li>
+          <li><b class="gtxt">Живой диалог</b>Понимает голосовые до&nbsp;4&nbsp;минут, знает остатки и&nbsp;цены, шлёт фото и&nbsp;PDF</li>
+          <li><b class="gtxt">Вся воронка</b>Пишет первой, напоминает о&nbsp;бронях, закрывает на&nbsp;повторные покупки</li>
         </ul>
         <a class="btn rv" data-cta="hero_vera" href="#trial">Проверить Веру на своём сайте 🚀</a>
         <p class="note">Тест-драйв за сутки, бесплатно</p>
@@ -864,7 +883,7 @@ html,body{overflow-x:clip}
     </div>
     <div style="margin-top:72px"><div class="stats rv">
       <div><b>60 сек</b><span>на первый ответ, днём и&nbsp;ночью</span></div>
-      <div><b>24/7</b><span>365 дней в&nbsp;году. Онлайн даже в&nbsp;9&nbsp;утра 1&nbsp;января</span></div>
+      <div><b>24/7</b><span>365 дней в&nbsp;году. Даже в&nbsp;7&nbsp;утра 1&nbsp;января</span></div>
       <div><b>+30-40%</b><span>к&nbsp;конверсии на&nbsp;любом языке клиента</span></div>
       <div><b>от 3 дней</b><span>интеграция</span></div>
     </div></div>
@@ -997,9 +1016,9 @@ html,body{overflow-x:clip}
       <li><span>03</span><h3>Telegram-бот Веры</h3><p>Командуйте словами и&nbsp;получайте вечернюю сводку дня</p><div class="tg"><i>Вы: Акция на пальто −15% до 30.11</i><i>Вера: Запустила. Выключу 30-го сама)</i></div></li>
     </ol>
     <div class="trust">
-      <div class="rv"><b>Строго по&nbsp;фактам</b><p>Только ваша база знаний. Новое уточняет у&nbsp;команды и&nbsp;запоминает навсегда</p></div>
-      <div class="rv"><b>Старт с&nbsp;одобрения</b><p>В&nbsp;первые дни каждый ответ подтверждает ваш менеджер</p></div>
-      <div class="rv"><b>Решение за&nbsp;вами</b><p>Автопилот включаем после вашей проверки</p></div>
+      <div class="rv"><b class="gtxt">Строго по&nbsp;фактам</b><p>Только ваша база знаний. Новое уточняет у&nbsp;команды и&nbsp;запоминает навсегда</p></div>
+      <div class="rv"><b class="gtxt">Старт с&nbsp;одобрения</b><p>В&nbsp;первые дни каждый ответ подтверждает ваш менеджер</p></div>
+      <div class="rv"><b class="gtxt">Решение за&nbsp;вами</b><p>Автопилот включаем после вашей проверки</p></div>
       <div class="rv"><b class="gtxt">Защита данных</b><p>Серверы в&nbsp;Москве, 152-ФЗ, договор и&nbsp;NDA</p></div>
     </div>
   </div>
