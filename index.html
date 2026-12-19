@@ -473,6 +473,10 @@ h3{font-size:clamp(18px,1.6vw,21px)}
 .bl{filter:blur(3.5px);user-select:none}
 .cm-m.u.bl{filter:blur(3px)}
 @media(max-width:560px){.cm-body{grid-template-columns:1fr}.cm-list{display:none}}
+
+.cabwrap{position:relative;padding-bottom:40px}
+.appshot{position:absolute;right:-18px;bottom:0;width:30%;max-width:230px;border-radius:30px;border:6px solid #0f172a;box-shadow:0 30px 60px rgba(4,44,83,.3)}
+@media(max-width:560px){.cabwrap{padding-bottom:0}.appshot{position:static;width:70%;margin:24px auto 0}}
 </style>
 </head>
 <body>
@@ -661,7 +665,7 @@ h3{font-size:clamp(18px,1.6vw,21px)}
       <ul><li>Одно окно вместо десяти вкладок</li><li>Подхватить диалог в&nbsp;один клик</li><li>Работает без VPN</li><li>Вся история клиента рядом</li></ul>
     </div>
     <div class="cab">
-      <div class="cabmock rv" role="img" aria-label="Личный кабинет ALTAI Optima: все диалоги из мессенджеров в одном окне">
+      <div class="cabwrap"><div class="cabmock rv" role="img" aria-label="Личный кабинет ALTAI Optima: все диалоги из мессенджеров в одном окне">
         <div class="cm-top"><span></span><span></span><span></span><b>Кабинет ALTAI Optima · Диалоги</b></div>
         <div class="cm-body">
           <div class="cm-list"><div class="cr"><i style="background:#22c55e">WA</i><div><b class="bl">Анна К.</b><span class="bl">Готова оплатить, пришлите счёт</span></div><em class="">оплачено</em></div><div class="cr"><i style="background:#229ED9">TG</i><div><b class="bl">Илья</b><span class="bl">Нужна смета до 9:00</span></div><em class="">КП отправлено</em></div><div class="cr on"><i style="background:#e1306c">IG</i><div><b class="bl">Мария</b><span class="bl">Есть 42 размер?</span></div><em class="me">подхвачен</em></div><div class="cr"><i style="background:#00aaff">AV</i><div><b class="bl">Алексей</b><span class="bl">Заберу сегодня самовывозом</span></div><em class="">бронь</em></div><div class="cr"><i style="background:#7c3aed">MX</i><div><b class="bl">Ольга</b><span class="bl">Можно на субботу?</span></div><em class="">записана</em></div></div>
@@ -674,6 +678,8 @@ h3{font-size:clamp(18px,1.6vw,21px)}
             <div class="cm-in">Ответить клиенту в Instagram… <b>Без VPN</b></div>
           </div>
         </div>
+      </div>
+      <img class="appshot rv" src="assets/images/app-dashboard.webp" width="920" height="2000" alt="Приложение ALTAI Optima: результаты Веры за 30 дней" loading="lazy">
       </div>
       <ul class="cab-list rv">
         <li><div class="ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><div><h3>Кабинет на&nbsp;компьютере</h3><p>Все диалоги из&nbsp;всех каналов в&nbsp;одном окне, скорость ответа, воронка и&nbsp;оплаты. Можно подключиться к&nbsp;любой переписке</p></div></li>
