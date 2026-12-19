@@ -920,6 +920,19 @@ img[src*="team/nika"]{object-position:center 20%!important}
 #liveChat *,#talloraChat *{max-width:100%}
 .vdc-form>*{min-width:0}.vdc-form input,.vdc-form textarea{flex:1 1 auto;min-width:0;width:auto}.vdc-send{flex:0 0 auto}
 #liveChat .vdc-suggest,#talloraChat .vdc-suggest{overflow-x:auto;flex-wrap:nowrap}
+
+/* правки 20 */
+.day>div{border-top:1px solid var(--line)!important}
+#channels .feat>div{border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:560px){#channels .feat{gap:20px!important}}
+#tariffs .gift-out{text-align:left!important;margin:48px 0 0!important}
+#tariffs .custom{display:grid!important;grid-template-columns:1fr auto!important;grid-template-areas:"ca btn" "cq btn";align-items:center;gap:6px 40px!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;padding:28px 0 0!important;text-align:left!important;justify-items:start!important}
+#tariffs .custom>div{grid-area:cq}#tariffs .custom .ca{grid-area:ca}#tariffs .custom .btn{grid-area:btn}
+#tariffs .custom .cq{margin:0}
+@media(max-width:700px){#tariffs .custom{grid-template-columns:1fr!important;grid-template-areas:"ca" "cq" "btn";gap:10px!important}#tariffs .custom .btn{margin-top:12px}}
+img[src*="team/nika"]{object-position:32% 20%!important}
+#winwin h2{font-size:clamp(44px,6vw,80px)!important;text-transform:none}
+.wwsub{margin-top:14px;font:700 clamp(20px,2.2vw,28px)/1.25 var(--sans);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -972,7 +985,7 @@ img[src*="team/nika"]{object-position:center 20%!important}
       <div>
         <ul class="facts rv">
           <li><b class="gtxt">Любые интеграции</b>Мессенджеры, соцсети, сайт, amoCRM, Битрикс24, 1С, МойСклад и&nbsp;любой API</li>
-          <li><b class="gtxt">Живой диалог</b>Понимает голосовые до&nbsp;4&nbsp;минут, знает остатки и&nbsp;цены, шлёт фото и&nbsp;PDF</li>
+          <li><b class="gtxt">Живой диалог</b>Понимает голосовые, знает остатки и&nbsp;цены, шлёт фото и&nbsp;PDF</li>
           <li><b class="gtxt">Вся воронка</b>Пишет первой, напоминает о&nbsp;бронях, закрывает на&nbsp;повторные покупки</li>
         </ul>
         <a class="btn rv" data-cta="hero_vera" href="#trial">Проверить Веру на своём сайте 🚀</a>
@@ -995,7 +1008,7 @@ img[src*="team/nika"]{object-position:center 20%!important}
     <div class="money">
       <div class="rv"><div class="n">100%</div><div class="u">заявок с&nbsp;ответом</div><p>Отвечает за&nbsp;60&nbsp;секунд днём, ночью и&nbsp;в&nbsp;праздники. Клиент покупает у&nbsp;вас, пока конкуренты спят или ищут менеджера</p></div>
       <div class="rv"><div class="n">1-7</div><div class="u">дней до&nbsp;повторного касания</div><p>Мягко пишет первой через день или неделю, снимает сомнения и&nbsp;доводит переписку до&nbsp;оплаты и&nbsp;записи</p></div>
-      <div class="rv"><div class="n">0&nbsp;₽</div><div class="u">на&nbsp;рекламу для повторных продаж</div><p>Помнит интересы каждого клиента, сообщает о&nbsp;поступлении нужного размера и&nbsp;запускает продажи по&nbsp;вашей базе</p></div>
+      <div class="rv"><div class="n">0&nbsp;₽</div><div class="u">на&nbsp;рекламу для повторных продаж</div><p>Помнит интересы каждого клиента, сообщает о&nbsp;поступлении нужного товара и&nbsp;запускает продажи по&nbsp;вашей базе</p></div>
     </div>
   </div>
 </section>
@@ -1057,7 +1070,7 @@ img[src*="team/nika"]{object-position:center 20%!important}
         
         <ul class="bsr">
           <li><b>Было</b>Сложные размерные сетки, десятки однотипных вопросов о&nbsp;посадке, клиенты уходят, пока ждут ответа менеджера</li>
-          <li><b>Сделали</b>Подключили Веру к&nbsp;каталогу сайта, МойСклад и&nbsp;amoCRM, запустили в&nbsp;WhatsApp, Telegram, MAX, Instagram Direct и&nbsp;комментарии</li>
+          <li><b>Сделали</b>Подключили Веру к&nbsp;каталогу сайта, МойСклад и&nbsp;amoCRM, запустили в&nbsp;WhatsApp, Telegram, Instagram Direct и&nbsp;комментарии</li>
           <li class="li40"><b>Стало</b><div class="c40"><span class="case-big">+40%</span><span class="case-sub"><span class="g">конверсии</span> в&nbsp;диалоги в&nbsp;первый месяц</span></div></li>
         </ul>
       </div>
@@ -1195,14 +1208,14 @@ img[src*="team/nika"]{object-position:center 20%!important}
 <!-- WIN-WIN -->
 <section id="winwin" class="rule">
   <div class="wrap">
-    <h2 class="rv h2line"><span>Вместе с&nbsp;людьми,</span><br><span class="g">в&nbsp;помощь людям</span></h2>
-    <p class="lead rv">Ваши менеджеры крутые,<br>а&nbsp;рутину теперь можно спокойно делегировать</p>
+    <h2 class="rv"><span class="g">Win=win</span></h2>
+    <p class="wwsub rv">Человек + технологии = вместе</p>
+    <p class="lead rv">Ваши менеджеры крутые, вы просто выбираете идти в&nbsp;ногу с&nbsp;технологиями и&nbsp;оптимизировать процессы</p>
     <div class="ww">
       <div class="rv"><div class="who">Для команды</div><p>Уходят рутина, ночные смены и&nbsp;бесконечные таблицы. Люди решают сложное, общаются с&nbsp;ключевыми клиентами и&nbsp;растут</p></div>
       <div class="rv"><div class="who">Для бизнеса</div><p>Рост без раздувания штата. Процессы работают 24/7, а&nbsp;нагрузка на&nbsp;ФОТ остаётся прежней с&nbsp;каждой новой задачей</p></div>
       <div class="rv"><div class="who">Для клиентов</div><p>Ответ за&nbsp;минуту в&nbsp;любое время, точные цифры, документы и&nbsp;сроки сразу, без «уточню завтра»</p></div>
     </div>
-    <p class="wwbig rv"><span class="g">Win=win</span></p>
   </div>
 </section>
 
@@ -1421,7 +1434,7 @@ async function handleTrialSubmit(e){
     if(ov)ov.remove();
     var hs=[].slice.call(document.querySelectorAll('body>section h2')).filter(function(h){return h.offsetParent&&!h.closest('[hidden]')});
     if(hs.length<2)return;
-    var sy=scrollY,wp=hs.map(function(h){var r=h.getBoundingClientRect();return {x:Math.max(12,r.left-6),y:r.top+sy-(W<600?34:44)}});
+    var sy=scrollY,wp=hs.map(function(h){var fp=W<900&&h.closest('#founders')&&document.querySelector('.fphotos');var r=(fp||h).getBoundingClientRect();return {x:Math.max(12,r.left-6),y:r.top+sy-(W<600?34:44)}});
     var wrap=document.querySelector('.wrap'),wl=wrap?wrap.getBoundingClientRect().left:20,mg=Math.max(14,wl*.55);
     mg=W<600?10:mg;var R=W-mg,d='M'+wp[0].x+' '+wp[0].y;
     for(var i=0;i<wp.length-1;i++){
