@@ -948,6 +948,11 @@ img[src*="team/nika"]{object-position:32% 20%!important}
 #liveChat .vdc-mic,#talloraChat .vdc-mic{background:#eaf2fb!important;color:#2a6fdb!important}
 #liveChat .vdc-mic svg,#talloraChat .vdc-mic svg{width:20px;height:20px}
 #liveChat .vdc-send,#talloraChat .vdc-send{font-size:0!important;color:transparent!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z'/%3E%3C/svg%3E") center/20px no-repeat,linear-gradient(135deg,#1aa3e8,#2a6fdb)!important}
+
+/* «Вера работает»: уведомления выплывают плавно, остальные мягко сдвигаются вниз */
+.nt{animation:ntin 1s cubic-bezier(.22,.61,.36,1) both!important;overflow:hidden}
+@keyframes ntin{0%{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-bottom:-8px;transform:translateY(-10px) scale(.97)}45%{opacity:0;transform:translateY(-10px) scale(.97)}100%{opacity:1;max-height:160px;margin-bottom:0;transform:none}}
+.nt em{transition:background .5s ease,color .5s ease!important}
 </style>
 </head>
 <body>
