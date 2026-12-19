@@ -912,6 +912,13 @@ body>section:not(.hero){padding-top:160px!important;padding-bottom:150px!importa
 .bf::before,.hole{display:none!important}
 .bf .bt{margin-top:auto;padding-bottom:18px!important}
 img[src*="team/nika"]{object-position:center 20%!important}
+
+/* iPhone: живой чат не должен распирать сетку */
+.chat-grid>*,.case>*,.vera>*,.rest-grid>*,.trial .wrap>*{min-width:0}
+@media(max-width:900px){.chat-grid,.case{grid-template-columns:minmax(0,1fr)!important}}
+.phone,#liveChat,#talloraChat,.case-chat{max-width:100%;min-width:0;overflow:hidden}
+#liveChat *,#talloraChat *{max-width:100%}
+#liveChat .vdc-suggest,#talloraChat .vdc-suggest{overflow-x:auto;flex-wrap:nowrap}
 </style>
 </head>
 <body>
