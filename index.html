@@ -939,6 +939,15 @@ img[src*="team/nika"]{object-position:32% 20%!important}
 @media(min-width:761px){.trust p{max-width:24ch}}
 @media(max-width:760px){.dbr{display:none}}
 .day h3{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* строка ввода в стиле Telegram */
+#liveChat .vdc-form,#talloraChat .vdc-form{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line)!important;padding:12px 12px!important;background:#fff}
+#liveChat .vdc-input,#talloraChat .vdc-input{height:44px;border-radius:22px!important;border:1px solid var(--line)!important;background:#f4f7fb!important;color:#0f172a!important;padding:0 16px!important;font:400 16px var(--sans)!important;outline:none}
+#liveChat .vdc-input::placeholder,#talloraChat .vdc-input::placeholder{color:#94a3b8}
+#liveChat .vdc-mic,#talloraChat .vdc-mic,#liveChat .vdc-send,#talloraChat .vdc-send{width:44px!important;height:44px!important;min-width:44px;padding:0!important;border:0!important;border-radius:50%!important;flex:0 0 44px!important;display:flex;align-items:center;justify-content:center}
+#liveChat .vdc-mic,#talloraChat .vdc-mic{background:#eaf2fb!important;color:#2a6fdb!important}
+#liveChat .vdc-mic svg,#talloraChat .vdc-mic svg{width:20px;height:20px}
+#liveChat .vdc-send,#talloraChat .vdc-send{font-size:0!important;color:transparent!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z'/%3E%3C/svg%3E") center/20px no-repeat,linear-gradient(135deg,#1aa3e8,#2a6fdb)!important}
 </style>
 </head>
 <body>
@@ -1381,6 +1390,7 @@ function aoBothButtons(root){
     var f=root.querySelector('.vdc-form');if(!f)return;
     var inp=f.querySelector('.vdc-input'),snd=f.querySelector('.vdc-send'),mic=f.querySelector('.vdc-mic');
     if(!inp||inp.style.display==='none')return;
+    if(inp.placeholder!=='Написать…')inp.placeholder='Написать…';
     if(mic&&mic.style.display!=='none')micSeen=true;
     if(snd&&snd.style.display==='none')snd.style.display='';
     if(mic&&micSeen&&mic.style.display==='none')mic.style.display='';
