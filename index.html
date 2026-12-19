@@ -958,6 +958,15 @@ img[src*="team/nika"]{object-position:32% 20%!important}
 .case-brand{flex-wrap:nowrap!important;align-items:flex-end!important}
 .case-brand .cb-r{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.2}
 .case-brand .cb-r .cb-d{flex-basis:auto!important;width:auto!important;font-size:13px!important;color:var(--mute);margin:0!important;line-height:1.2}
+
+/* раунд: тарифы, win=win, основатели, футер */
+.cq .cqh{display:block;font-weight:700;font-size:1.1em;line-height:1.35;margin-bottom:8px}
+#founders blockquote{font-size:clamp(17px,1.45vw,20px)!important}
+footer h5{color:#2a6fdb!important}
+footer .wrap>div:last-child a{opacity:.55}
+footer .wrap>div:last-child a:hover{opacity:1}
+#tariffs .custom{grid-template-areas:"cq btn"!important}
+@media(max-width:700px){#tariffs .custom{grid-template-areas:"cq" "btn"!important}}
 </style>
 </head>
 <body>
@@ -1096,7 +1105,7 @@ img[src*="team/nika"]{object-position:32% 20%!important}
         <ul class="bsr">
           <li><b>Было</b>Сложные размерные сетки, десятки однотипных вопросов о&nbsp;посадке, клиенты уходят, пока ждут ответа менеджера</li>
           <li><b>Сделали</b>Подключили Веру к&nbsp;каталогу сайта, МойСклад и&nbsp;amoCRM, запустили в&nbsp;WhatsApp, Telegram, Instagram Direct и&nbsp;комментарии</li>
-          <li class="li40"><b>Стало</b><div class="c40"><span class="case-big">+40%</span><span class="case-sub"><span class="g">конверсии</span> в&nbsp;диалоги в&nbsp;первый месяц</span></div></li>
+          <li class="li40"><b>Благодаря Вере</b><div class="c40"><span class="case-big">+40%</span><span class="case-sub"><span class="g">конверсии</span> в&nbsp;диалоги в&nbsp;первый месяц</span></div></li>
         </ul>
       </div>
       <div class="rv">
@@ -1187,8 +1196,8 @@ img[src*="team/nika"]{object-position:32% 20%!important}
     
         <p class="giftq gift-out rv"><span class="g">Первый месяц подписки</span> в&nbsp;подарок</p>
     <div class="custom rv">
-      <div><p class="cq">Своя CRM, сезонный бизнес, плавающий поток заявок или&nbsp;особые задачи?</p></div><p class="ca"><span class="g">Всё решим</span></p>
-      <a class="btn btn-ghost" data-cta="tariffs_talk" href="https://t.me/altaioptima" target="_blank" rel="noopener">Обсудить задачу</a>
+      <div><p class="cq"><span class="gtxt cqh">У&nbsp;нас нет проблем, есть вопросы, которые надо решить</span>Своя CRM, сезонный бизнес, плавающий поток заявок или&nbsp;особые задачи?</p></div>
+      <a class="btn btn-ghost" data-cta="tariffs_talk" href="https://t.me/altaioptima" target="_blank" rel="noopener">Обсудить задачу и&nbsp;найти решение</a>
     </div>
   </div>
 </section>
@@ -1233,8 +1242,8 @@ img[src*="team/nika"]{object-position:32% 20%!important}
 <!-- WIN-WIN -->
 <section id="winwin" class="rule">
   <div class="wrap">
-    <h2 class="rv"><span class="g">Win=win</span></h2>
-    <p class="wwsub rv">Человек + технологии = вместе</p>
+    <h2 class="rv"><span class="g">win=win</span></h2>
+    <p class="wwsub rv">человек + технологии = <span class="gtxt">вместе</span></p>
     <p class="lead rv">Ваши менеджеры крутые, вы просто выбираете идти в&nbsp;ногу с&nbsp;технологиями и&nbsp;оптимизировать процессы</p>
     <div class="ww">
       <div class="rv"><div class="who">Для команды</div><p>Уходят рутина, ночные смены и&nbsp;бесконечные таблицы. Люди решают сложное, общаются с&nbsp;ключевыми клиентами и&nbsp;растут</p></div>
@@ -1314,7 +1323,7 @@ img[src*="team/nika"]{object-position:32% 20%!important}
     </div>
     <div>
       <h2 class="rv">Союзники <span class="g">прибыли</span></h2>
-      <blockquote class="rv">«Да я&nbsp;и&nbsp;сам могу собрать такого бота». Слышим это почти каждую неделю. И&nbsp;это правда: можете. Подключить нейросеть к&nbsp;Telegram можно за&nbsp;вечер.<br><br>А&nbsp;научить её продавать - совсем другая работа. 4&nbsp;месяца мы каждый день прокачивали мозги Веры: писать коротко и&nbsp;живо, как Чехов, шутить к&nbsp;месту, как Ильф и&nbsp;Петров, держать сервис уровня Ritz-Carlton, возвращать тех, кто пропал после вопроса о&nbsp;цене, вести клиента во&nbsp;всех мессенджерах и&nbsp;в&nbsp;CRM, присылать сводку за&nbsp;день и&nbsp;запускать акцию по&nbsp;одному сообщению в&nbsp;Telegram.<br><br>Поэтому мы и&nbsp;называем Веру продавцом. Бот остался в&nbsp;прошлом»</blockquote>
+      <blockquote class="rv">«Да я&nbsp;и&nbsp;сам могу собрать такого бота». Слышим это почти каждую неделю. И&nbsp;это правда: можете. Подключить нейросеть к&nbsp;Telegram можно за&nbsp;вечер.<br><br>А&nbsp;научить её продавать - совсем другая работа. 4&nbsp;месяца мы каждый день прокачивали мозги Веры: писать коротко и&nbsp;живо, как Чехов, шутить к&nbsp;месту, как Ильф и&nbsp;Петров, держать сервис уровня Ritz-Carlton, возвращать тех, кто пропал после вопроса о&nbsp;цене, вести клиента во&nbsp;всех мессенджерах и&nbsp;в&nbsp;CRM, присылать сводку за&nbsp;день и&nbsp;запускать акцию по&nbsp;одному сообщению в&nbsp;Telegram.<br><br>Поэтому мы и&nbsp;называем Веру продавцом. Бот остался в&nbsp;прошлом, и&nbsp;это касается всего штата команды будущего. Давайте расти и&nbsp;развиваться вместе!)»</blockquote>
       <p class="sign rv">Алина - 12&nbsp;лет в&nbsp;продажах, предпринимательстве и&nbsp;маркетинге. Давид - 10&nbsp;лет в&nbsp;разработке на&nbsp;стеке ИИ. Основатели Altai Optima</p>
     </div>
   </div>
