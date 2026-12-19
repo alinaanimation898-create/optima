@@ -641,6 +641,50 @@ summary::after{content:none!important}
 /* тест-драйв: цифры шагов без кружков */
 .how li::before{background:none!important;color:#fff!important;width:auto!important;height:auto!important;border-radius:0!important;font-size:22px!important;line-height:1.2!important;opacity:.85}
 footer .legal{display:block!important;margin-top:36px;font-size:11px;opacity:.38}
+
+/* кабинет v3 */
+.cstep{margin-top:56px}
+.cbig{font:800 clamp(24px,3vw,40px)/1.12 var(--sans)!important;letter-spacing:-.02em;max-width:22ch;margin-bottom:24px}
+.cstep .deskshot{width:100%;border-radius:18px;box-shadow:0 24px 60px rgba(4,44,83,.14)}
+.cstep2{display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:center}
+.cnote{color:var(--ink-2);font-size:17px;max-width:44ch}
+.appshot2{width:100%;border-radius:34px;border:6px solid #0f172a;box-shadow:0 30px 60px rgba(4,44,83,.25)}
+.cab3{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:72px}
+.cab3 li>span{display:block;font:800 clamp(44px,5vw,64px)/1 var(--sans);background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:14px}
+.cab3 h3{margin-bottom:6px}
+.cab3 p{color:var(--ink-2);font-size:15px}
+@media(max-width:760px){
+  .cstep2{grid-template-columns:1fr;gap:20px}
+  .appshot2{width:62%;margin:0 auto;border-width:4px;border-radius:26px}
+  .cab3{grid-template-columns:1fr;gap:22px;margin-top:44px}
+  .cab3 li{display:grid;grid-template-columns:64px 1fr;column-gap:8px}
+  .cab3 li>span{grid-row:span 3;font-size:40px;margin:0}
+  .cab3 li>*:not(span){grid-column:2}
+  .cbig{margin-bottom:16px}
+}
+
+/* сравнение v3 */
+.cmp{margin-top:48px}
+.cr2{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.cr2.ch{border-bottom:2px solid var(--ink);padding-bottom:12px}
+.cr2.ch .cm,.cr2.ch .cv{font:800 clamp(18px,2vw,26px) var(--sans)}
+.cr2.ch .cm{color:var(--mute)}
+.cl{color:var(--ink-2);font-size:16px}
+.cm{color:var(--mute);font-size:17px}
+.cv{font:800 clamp(20px,2.2vw,28px)/1.15 var(--sans);background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.save strong{color:var(--ink)}
+@media(max-width:600px){
+  .cr2{grid-template-columns:1fr 1fr;gap:2px 14px;padding:14px 0}
+  .cl{grid-column:1/-1;font-size:13px;margin-bottom:2px}
+  .cr2.ch .cl{display:none}
+  .cm{font-size:15px}
+  .cv{font-size:20px}
+}
+
+.custom{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.custom p{max-width:56ch;color:var(--ink-2)}
+.custom b{color:var(--ink)}
+.btn-ghost{background:none;color:var(--sky);box-shadow:inset 0 0 0 2px var(--sky)}
 </style>
 </head>
 <body>
@@ -817,24 +861,23 @@ footer .legal{display:block!important;margin-top:36px;font-size:11px;opacity:.38
 <!-- КАБИНЕТ -->
 <section id="cabinet" class="rule">
   <div class="wrap">
-    <h2 class="rv">Доверяй, <span class="g">но&nbsp;проверяй</span></h2>
-    <p class="lead rv">Вся работа Веры у&nbsp;вас на&nbsp;ладони: каждый диалог, каждая сделка и&nbsp;каждая оплата</p>
-    <div class="vpn rv">
-      <div class="vpn-big">Все мессенджеры в&nbsp;одном окне. <span>Без VPN</span></div>
-      <p>WhatsApp, Telegram, Instagram, VK, MAX и&nbsp;Авито приходят в&nbsp;ваш личный кабинет. Отвечайте клиентам прямо оттуда, в&nbsp;любой момент подхватывайте диалог у&nbsp;Веры и&nbsp;возвращайте его обратно - с&nbsp;компьютера или из&nbsp;приложения в&nbsp;телефоне</p>
-      <ul><li>Одно окно вместо десяти вкладок</li><li>Подхватить диалог в&nbsp;один клик</li><li>Работает без VPN</li><li>Вся история клиента рядом</li></ul>
+    <h2 class="rv"><span class="g">Доверяй,</span> но&nbsp;проверяй</h2>
+    <div class="cstep rv">
+      <h3 class="cbig">Все переписки клиентов отражаются в&nbsp;вашем личном кабинете</h3>
+      <img class="deskshot" src="assets/images/cabinet-desktop.webp" width="2000" height="938" alt="Личный кабинет ALTAI Optima: все диалоги из Instagram, Telegram и WhatsApp в одном окне" loading="lazy">
     </div>
-    <div class="cab">
-      <div class="cabwrap"><img class="deskshot" src="assets/images/cabinet-desktop.webp" width="2000" height="938" alt="Личный кабинет ALTAI Optima: все диалоги из Instagram, Telegram и WhatsApp в одном окне" loading="lazy">
-      <img class="appshot" src="assets/images/app-dashboard.webp" width="920" height="2000" alt="Приложение ALTAI Optima: результаты Веры за 30 дней" loading="lazy">
+    <div class="cstep cstep2 rv">
+      <div>
+        <h3 class="cbig">Все мессенджеры в&nbsp;одном окне. <span class="g">Без VPN</span></h3>
+        <p class="cnote">Подхватывайте диалог у&nbsp;Веры в&nbsp;один клик и&nbsp;возвращайте обратно - с&nbsp;компьютера или из&nbsp;приложения в&nbsp;телефоне</p>
       </div>
-      <ul class="cab-list rv">
-        <li><div><h3>Кабинет на&nbsp;компьютере</h3><p>Все диалоги из&nbsp;всех каналов в&nbsp;одном окне, скорость ответа, воронка и&nbsp;оплаты. Можно подключиться к&nbsp;любой переписке</p></div></li>
-        <li><div><h3>Приложение ALTAI&nbsp;Optima</h3><p>Тот&nbsp;же кабинет в&nbsp;телефоне: переписки, сводка по&nbsp;оплатам и&nbsp;уведомления о&nbsp;горячих клиентах</p></div></li>
-        <li><div><h3>Telegram-бот для связи с&nbsp;Верой</h3><p>Командуйте словами и&nbsp;получайте вечернюю сводку дня</p>
-          <div class="tg"><i>Вы: Акция на пальто −15% до 30.11</i><i>Вера: Запустила. Выключу 30-го сама)</i></div></div></li>
-      </ul>
+      <img class="appshot2" src="assets/images/app-dashboard.webp" width="920" height="2000" alt="Приложение ALTAI Optima: результаты Веры за 30 дней" loading="lazy">
     </div>
+    <ol class="cab3 rv">
+      <li><span>01</span><h3>Кабинет на&nbsp;компьютере</h3><p>Все каналы в&nbsp;одном окне, скорость ответа, воронка и&nbsp;оплаты. Подключайтесь к&nbsp;любой переписке</p></li>
+      <li><span>02</span><h3>Приложение ALTAI&nbsp;Optima</h3><p>Переписки, сводка по&nbsp;оплатам и&nbsp;уведомления о&nbsp;горячих клиентах в&nbsp;телефоне</p></li>
+      <li><span>03</span><h3>Telegram-бот для связи с&nbsp;Верой</h3><p>Командуйте словами и&nbsp;получайте вечернюю сводку дня</p><div class="tg"><i>Вы: Акция на пальто −15% до 30.11</i><i>Вера: Запустила. Выключу 30-го сама)</i></div></li>
+    </ol>
     <div class="trust">
       <div class="rv"><b>Строго по&nbsp;фактам</b><p>Только ваша база знаний. Новое уточняет у&nbsp;команды и&nbsp;запоминает навсегда</p></div>
       <div class="rv"><b>Старт с&nbsp;одобрения</b><p>В&nbsp;первые дни каждый ответ подтверждает ваш менеджер</p></div>
@@ -847,17 +890,12 @@ footer .legal{display:block!important;margin-top:36px;font-size:11px;opacity:.38
 <!-- СРАВНЕНИЕ -->
 <section id="compare" class="rule">
   <div class="wrap">
-    <h2 class="rv">Вера или <span class="g">ещё один менеджер?</span></h2>
-    <table class="rv">
-      <tr><th>Показатель</th><th>Штатный менеджер</th><th>Вера</th></tr>
-      <tr><td>Стоимость в&nbsp;месяц</td><td>от 78 000 ₽</td><td>от 25 000 ₽</td></tr>
-      <tr><td>Налоги и&nbsp;взносы с&nbsp;ФОТ</td><td>до&nbsp;+30% страховых взносов сверху</td><td>0 ₽ - подписка на&nbsp;сервис по&nbsp;договору</td></tr>
-      <tr><td>Отпуска, больничные, рабочее место</td><td>оплачиваете вы</td><td>0 ₽</td></tr>
-      <tr><td>Часов в&nbsp;неделю</td><td>40</td><td>168, круглосуточно</td></tr>
-      <tr><td>Выход на&nbsp;полную мощность</td><td>1-2 месяца поиска и&nbsp;обучения</td><td>от 3 дней</td></tr>
-      <tr><td>Итого за&nbsp;год</td><td>≈ 960 000 ₽ + взносы</td><td>от 304 000 ₽</td></tr>
-    </table>
-    <div class="save rv"><b>≈ 656 000 ₽</b><p>экономии в&nbsp;год на&nbsp;одном сотруднике ещё до&nbsp;взносов с&nbsp;ФОТ - плюс выручка с&nbsp;ночных заявок и&nbsp;повторных продаж</p></div>
+    <h2 class="rv">Нанять ещё одного менеджера <span class="g" style="white-space:nowrap">или Веру?</span></h2>
+    <div class="cmp rv">
+      <div class="cr2 ch"><div class="cl"></div><div class="cm">Менеджер</div><div class="cv">Вера</div></div>
+      <div class="cr2"><div class="cl">Зарплата в&nbsp;месяц</div><div class="cm">от 78 000 ₽</div><div class="cv">от 25 000 ₽</div></div><div class="cr2"><div class="cl">Налоги и&nbsp;взносы с&nbsp;ФОТ</div><div class="cm">до&nbsp;+30% сверху</div><div class="cv">0 ₽</div></div><div class="cr2"><div class="cl">Отпуска, больничные, рабочее место</div><div class="cm">за ваш счёт</div><div class="cv">0 ₽</div></div><div class="cr2"><div class="cl">Работает</div><div class="cm">40 часов в&nbsp;неделю</div><div class="cv">24/7</div></div><div class="cr2"><div class="cl">Выход на&nbsp;полную мощность</div><div class="cm">1-2 месяца</div><div class="cv">от 3 дней</div></div><div class="cr2"><div class="cl">Итого за&nbsp;год</div><div class="cm">≈ 960 000 ₽ + взносы</div><div class="cv">от 304 000 ₽</div></div>
+    </div>
+    <div class="save rv"><b>≈ 656 000 ₽</b><p>экономии в&nbsp;год на&nbsp;одном сотруднике. <strong>За&nbsp;Веру вы платите только подписку по&nbsp;договору: налогов и&nbsp;взносов с&nbsp;ФОТ нет.</strong> Оптимизация с&nbsp;первого дня, плюс выручка с&nbsp;ночных заявок и&nbsp;повторных продаж</p></div>
     <p class="note rv">Точный налоговый эффект для вашей системы налогообложения уточните у&nbsp;бухгалтера. Зинаида поможет посчитать)</p>
   </div>
 </section>
@@ -866,14 +904,18 @@ footer .legal{display:block!important;margin-top:36px;font-size:11px;opacity:.38
 <section id="tariffs" class="rule">
   <div class="wrap">
     <h2 class="rv">Прозрачные <span class="g">тарифы</span></h2>
-    <p class="lead rv">Считаем только ответы Веры. Первый месяц работы уже включён в&nbsp;запуск</p>
+    <p class="lead rv">Считаем только ответы Веры. Интеграция в&nbsp;подарок</p>
     <div class="plans rv">
       <div class="plan"><h3>Старт</h3><div class="pr">25 000 ₽</div><div class="pm">в месяц · до 5 000 сообщений</div><div class="pl">Интеграция 29 000 ₽</div></div>
-      <div class="plan hit"><span class="tag">Хит</span><h3>Бизнес</h3><div class="pr">39 000 ₽</div><div class="pm">в месяц · до 12 000 сообщений</div><div class="pl">Интеграция 39 000 ₽</div></div>
+      <div class="plan hit"><h3>Бизнес</h3><div class="pr">39 000 ₽</div><div class="pm">в месяц · до 12 000 сообщений</div><div class="pl">Интеграция 39 000 ₽</div></div>
       <div class="plan"><h3>Поток</h3><div class="pr">59 000 ₽</div><div class="pm">в месяц · до 30 000 сообщений</div><div class="pl">Интеграция 59 000 ₽</div></div>
       <div class="plan"><h3>Империя</h3><div class="pr">89 000 ₽</div><div class="pm">в месяц · до 60 000 сообщений</div><div class="pl">Интеграция 89 000 ₽</div></div>
     </div>
-    <details class="rv"><summary>У меня сезонный бизнес или плавающий поток заявок</summary><p>15 000 ₽ в&nbsp;месяц + 3 ₽ за&nbsp;сообщение. Запуск 29 000 ₽</p></details>
+    <details class="rv"><summary>У меня сезонный бизнес или плавающий поток заявок</summary><p>15 000 ₽ в&nbsp;месяц + 3 ₽ за&nbsp;сообщение. Интеграция 29 000 ₽</p></details>
+    <div class="custom rv">
+      <p><b>Своя CRM, нестандартная воронка или особые задачи? Всё решим.</b> Проблем у&nbsp;нас нет, есть вопросы, которые нужно решить</p>
+      <a class="btn btn-ghost" data-cta="tariffs_talk" href="https://t.me/altaioptima" target="_blank" rel="noopener">Обсудить с&nbsp;менеджером</a>
+    </div>
   </div>
 </section>
 
@@ -881,7 +923,7 @@ footer .legal{display:block!important;margin-top:36px;font-size:11px;opacity:.38
 <section id="team" class="rule">
   <div class="wrap">
     <h2 class="rv">У&nbsp;Веры есть <span class="g">крутая команда</span></h2>
-    <p class="lead rv">Шесть коллег берут финансы, склад, бухгалтерию, контент, поиск клиентов и&nbsp;договоры. Все работают на&nbsp;общих данных компании и&nbsp;передают друг другу задачи. Наведите на&nbsp;пропуск, чтобы узнать, чем занят сотрудник</p>
+    <p class="lead rv">Оптимизируем бизнес со&nbsp;всех сторон с&nbsp;полным знанием дела. Шесть коллег берут финансы, склад, бухгалтерию, контент, поиск клиентов и&nbsp;договоры. Все работают на&nbsp;общих данных компании и&nbsp;передают друг другу задачи. Нажмите на&nbsp;пропуск, чтобы перевернуть его обратно</p>
     <div class="badges">
       <div class="badge rv" tabindex="0"><div class="bi">
         <div class="bf"><div class="hole"></div><img src="assets/images/team/yakov.jpg" width="700" height="840" alt="Яков, ИИ-финансист Altai Optima" loading="lazy"><div class="bn"><b>Яков</b><span>Финансист</span></div><div class="bt">считает до копейки</div></div>
@@ -919,7 +961,7 @@ footer .legal{display:block!important;margin-top:36px;font-size:11px;opacity:.38
 <section id="winwin" class="rule">
   <div class="wrap">
     <h2 class="rv">Вместе с&nbsp;людьми, <span class="g">в&nbsp;помощь людям</span></h2>
-    <p class="lead rv">ИИ-сотрудники усиливают вашу команду. Ваши менеджеры крутые, просто рутину пора отдать Вере</p>
+    <p class="lead rv">ИИ-сотрудники усиливают вашу команду. Ваши менеджеры крутые, а&nbsp;рутину теперь можно спокойно делегировать</p>
     <div class="ww">
       <div class="rv"><div class="who">Команде</div><p>Уходят рутина, ночные смены и&nbsp;бесконечные таблицы. Люди решают сложное, общаются с&nbsp;ключевыми клиентами и&nbsp;растут</p></div>
       <div class="rv"><div class="who">Бизнесу</div><p>Рост без раздувания штата. Процессы работают 24/7, а&nbsp;нагрузка на&nbsp;ФОТ остаётся прежней с&nbsp;каждой новой задачей</p></div>
@@ -932,7 +974,7 @@ footer .legal{display:block!important;margin-top:36px;font-size:11px;opacity:.38
 <section id="trial" class="trial">
   <div class="wrap trial-grid">
     <div>
-      <h2>Попробуйте Веру <span class="g2">бесплатно</span></h2>
+      <h2>Попробуйте Веру <span class="g2">за&nbsp;0&nbsp;₽</span></h2>
       <p class="lead">Соберём Веру на&nbsp;данных вашей компании и&nbsp;пришлём ссылку: переписывайтесь с&nbsp;ней как клиент и&nbsp;как руководитель</p>
       <ol class="how">
         <li><div><b>Оставьте сайт и&nbsp;контакт</b>Хватит ссылки на&nbsp;сайт, Instagram или карточку на&nbsp;маркетплейсе</div></li>
