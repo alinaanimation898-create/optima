@@ -733,6 +733,17 @@ html,body{overflow-x:clip}
 .custom{border-top:none!important;padding-top:0!important}
 .wwbig{margin:40px 0 0!important;font-size:clamp(22px,2.6vw,34px)!important}
 @media(max-width:600px){.h2line>span{white-space:normal}.c40{gap:10px}.case-top img{height:40px}}
+
+/* правки 8 */
+.rule{border-top:none!important;position:relative}
+.rule::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:220px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='14' viewBox='0 0 220 14'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%2360b4ee' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%233b82c4'/%3E%3Cstop offset='1' stop-color='%2360b4ee' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 7 Q 13.75 0 27.5 7 T 55 7 T 82.5 7 T 110 7 T 137.5 7 T 165 7 T 192.5 7 T 220 7' fill='none' stroke='url(%23g)' stroke-width='2'/%3E%3C/svg%3E") no-repeat center}
+.bsr li>b{grid-row:span 2}
+.bsr li>*:not(b){grid-column:2}
+.save{display:grid!important;grid-template-columns:2.4fr 1fr;align-items:center!important}
+.save b{order:2}
+.save p{order:1}
+@media(max-width:600px){.save{grid-template-columns:1fr}.save b{order:0}}
+@media(min-width:901px){#winwin h2{font-size:clamp(30px,3vw,40px)!important}}
 </style>
 </head>
 <body>
@@ -871,7 +882,7 @@ html,body{overflow-x:clip}
         <ul class="bsr">
           <li><b>Было</b>Сложные размерные сетки, десятки однотипных вопросов о&nbsp;посадке, клиенты уходят, пока ждут ответа менеджера</li>
           <li><b>Сделали</b>Подключили Веру к&nbsp;каталогу сайта, МойСклад и&nbsp;amoCRM, запустили в&nbsp;WhatsApp, Telegram, MAX и&nbsp;Instagram</li>
-          <li><b>Стало</b><div class="c40"><span class="case-big">+40%</span><span class="case-sub">конверсии в&nbsp;диалоги</span></div><span>Мгновенная консультация по&nbsp;размеру и&nbsp;колодке и&nbsp;доведение до&nbsp;оплаты без скриптов и&nbsp;потери контекста</span></li>
+          <li><b>Стало</b><div class="c40"><span class="case-big">+40%</span><span class="case-sub">конверсии в&nbsp;диалоги в&nbsp;первый месяц</span></div><span>Мгновенная консультация по&nbsp;размеру и&nbsp;колодке и&nbsp;доведение до&nbsp;оплаты без скриптов и&nbsp;потери контекста</span></li>
         </ul>
       </div>
       <div class="rv">
@@ -892,10 +903,6 @@ html,body{overflow-x:clip}
     <span>WhatsApp</span><span>Telegram</span><span>Instagram</span><span>VK</span><span>MAX</span><span>Авито</span><span>Сайт-виджет</span><span>Email</span><span>Голосовые</span><span>Комментарии в&nbsp;постах</span>
     <span>WhatsApp</span><span>Telegram</span><span>Instagram</span><span>VK</span><span>MAX</span><span>Авито</span><span>Сайт-виджет</span><span>Email</span><span>Голосовые</span><span>Комментарии в&nbsp;постах</span>
   </div></div>
-  <div class="marquee rv"><div class="mq-row rev">
-    <span>amoCRM</span><span>Битрикс24</span><span>1С</span><span>МойСклад</span><span>RetailCRM</span><span>YCLIENTS</span><span>Google Таблицы</span><span>СДЭК</span><span>ЮKassa</span><span>Любой API</span>
-    <span>amoCRM</span><span>Битрикс24</span><span>1С</span><span>МойСклад</span><span>RetailCRM</span><span>YCLIENTS</span><span>Google Таблицы</span><span>СДЭК</span><span>ЮKassa</span><span>Любой API</span>
-  </div></div>
   <div class="wrap">
     <div class="feat" style="margin-top:64px">
       <div class="rv"><h3>Вера всё видит</h3><p>Клиент начал в&nbsp;Instagram, продолжил в&nbsp;WhatsApp - Вера помнит весь разговор</p></div>
@@ -904,6 +911,10 @@ html,body{overflow-x:clip}
       <div class="rv"><h3>Комментарии в&nbsp;продажи</h3><p>Отвечает под постами и&nbsp;уводит клиента в&nbsp;Direct по&nbsp;имени и&nbsp;с&nbsp;фото товара</p></div>
     </div>
   </div>
+  <div class="marquee rv" style="margin-top:56px"><div class="mq-row rev">
+    <span>amoCRM</span><span>Битрикс24</span><span>1С</span><span>МойСклад</span><span>RetailCRM</span><span>YCLIENTS</span><span>Google Таблицы</span><span>СДЭК</span><span>ЮKassa</span><span>Любой API</span>
+    <span>amoCRM</span><span>Битрикс24</span><span>1С</span><span>МойСклад</span><span>RetailCRM</span><span>YCLIENTS</span><span>Google Таблицы</span><span>СДЭК</span><span>ЮKassa</span><span>Любой API</span>
+  </div></div>
 </section>
 
 <!-- КАБИНЕТ -->
@@ -912,12 +923,12 @@ html,body{overflow-x:clip}
     <h2 class="rv"><span class="g">Доверяй,</span> но&nbsp;проверяй</h2>
     <div class="cstep rv">
       <h3 class="cbig">Все переписки с&nbsp;клиентами отражаются<br>в&nbsp;вашем личном кабинете</h3>
-      <img class="deskshot" src="assets/images/cabinet-desktop.webp" width="2000" height="938" alt="Личный кабинет ALTAI Optima: все диалоги из Instagram, Telegram и WhatsApp в одном окне" loading="lazy">
+      <img class="deskshot" src="assets/images/cabinet-desktop.webp?v=2" width="2000" height="938" alt="Личный кабинет ALTAI Optima: все диалоги из Instagram, Telegram и WhatsApp в одном окне" loading="lazy">
     </div>
     <div class="cstep cstep2 rv">
       <div>
         <h3 class="cbig">Система одного окна. <span class="g">Без VPN</span></h3>
-        <p class="cnote">Подхватывайте диалог у&nbsp;Веры в&nbsp;один клик и&nbsp;возвращайте обратно - с&nbsp;компьютера или из&nbsp;приложения в&nbsp;телефоне</p>
+        <p class="cnote">Подхватывайте диалог у&nbsp;Веры в&nbsp;один клик и&nbsp;возвращайте обратно, проводите с&nbsp;ней планёрку и&nbsp;следите за&nbsp;результатами</p>
       </div>
       <img class="appshot2" src="assets/images/app-dashboard.webp" width="920" height="2000" alt="Приложение ALTAI Optima: результаты Веры за 30 дней" loading="lazy">
     </div>
