@@ -702,6 +702,37 @@ footer .legal{display:block!important;margin-top:36px;font-size:11px;opacity:.38
 .cr2.ch .cl{display:block!important}
 @media(max-width:600px){.cr2{gap:10px!important}.cl{font-size:13px!important}.cm{font-size:13px!important}.cv{font-size:15px!important}.cr2.ch .cm,.cr2.ch .cv{font-size:15px!important}}
 html,body{overflow-x:clip}
+
+/* десктоп 25 */
+@media(min-width:901px){#winwin h2{font-size:clamp(32px,3.3vw,44px)!important}}
+.form-card h3{margin-bottom:22px}
+@media(min-width:901px){
+  h2{font-size:clamp(32px,3.3vw,44px)!important}
+  .hero h1{font-size:clamp(40px,4.6vw,64px)!important}
+}
+.h2line>span{white-space:nowrap}
+.rest h2.h2line{font-size:clamp(28px,3.4vw,46px)!important}
+.chat-grid>div:first-child{display:flex;flex-direction:column;align-self:stretch}
+.chat-cta{margin-top:auto!important;padding-top:32px}
+.case-top{display:flex;align-items:center;gap:18px;margin:6px 0 40px}
+.case-top img{height:56px}
+.case-top span{font-size:17px}
+.case-h{font:800 22px/1.2 var(--sans);margin-bottom:18px}
+.bsr li{align-items:baseline}
+.bsr li>b{line-height:1.6}
+.c40{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.c40 .case-big{margin:0!important}
+.c40 .case-sub{margin:0!important;font-size:17px!important;line-height:1.25}
+.mq-row span{font-size:clamp(15px,1.4vw,20px)!important;font-weight:700!important}
+.cbig{font:700 clamp(22px,2.2vw,30px)/1.25 var(--sans)!important;max-width:none!important}
+.gtxt{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.cr2.ch{border-bottom:1px solid var(--line)!important}
+.save{border-top:none!important;padding-top:0!important;margin-top:36px!important;gap:8px 28px!important}
+.save b{font-size:clamp(32px,3.4vw,44px)!important}
+.save p{font-size:15px;max-width:60ch}
+.custom{border-top:none!important;padding-top:0!important}
+.wwbig{margin:40px 0 0!important;font-size:clamp(22px,2.6vw,34px)!important}
+@media(max-width:600px){.h2line>span{white-space:normal}.c40{gap:10px}.case-top img{height:40px}}
 </style>
 </head>
 <body>
@@ -723,8 +754,8 @@ html,body{overflow-x:clip}
 <!-- 1. КОМАНДА: ВСТУПЛЕНИЕ -->
 <section class="hero">
   <div class="wrap">
-    <h1>ИИ-команда <span class="g">мечты</span> вашей выручки</h1>
-    <p class="lead">Лучшие в&nbsp;Галактике. Забирают рутину у&nbsp;людей и&nbsp;освобождают время на&nbsp;важные задачи!</p>
+    <h1>Лучшая ИИ-команда <span class="g">в&nbsp;Галактике</span></h1>
+    <p class="lead">Забирают рутину у&nbsp;людей и&nbsp;освобождают время на&nbsp;важные задачи</p>
     <div class="lineup">
       <figure class="rv"><img src="assets/images/team/yakov.jpg" width="700" height="840" alt="Яков, ИИ-финансист Altai Optima"><figcaption><b>Яков</b>финансист</figcaption></figure>
       <figure class="rv"><img src="assets/images/team/petr.jpg" width="700" height="840" alt="Пётр, ИИ-кладовщик Altai Optima"><figcaption><b>Пётр</b>склад</figcaption></figure>
@@ -749,7 +780,7 @@ html,body{overflow-x:clip}
       <div class="vera-photo rv">
         <img src="assets/images/ai-prodavec-vera-hero.webp" width="1536" height="2752" alt="Вера, ИИ-продавец Altai Optima, за ноутбуком" style="aspect-ratio:3/5;object-position:center bottom">
         <div class="bubble c"><small>Клиент · 02:14</small>Чем ты круче бота?</div>
-        <div class="bubble v"><small>Вера · через 20 секунд</small>Бот живёт по&nbsp;кнопкам, а&nbsp;я&nbsp;веду живой диалог и&nbsp;довожу до&nbsp;сделки. Даже ночью и&nbsp;без скриптового занудства)</div>
+        <div class="bubble v">Бот живёт по&nbsp;кнопкам, а&nbsp;я&nbsp;веду живой диалог и&nbsp;довожу до&nbsp;сделки. Даже ночью и&nbsp;без скриптового занудства)</div>
       </div>
       <div>
         <ul class="facts rv">
@@ -806,7 +837,7 @@ html,body{overflow-x:clip}
 <section class="rest">
   <div class="wrap rest-grid">
     <div>
-      <h2>Вера работает,<br><span class="g2">вы отдыхаете</span></h2>
+      <h2 class="h2line"><span>Вера работает,</span><br><span class="g2">вы отдыхаете</span></h2>
       <p class="lead">Заявки сыпятся в&nbsp;23:48, в&nbsp;02:15 и&nbsp;в&nbsp;выходные. Вера отвечает каждому за&nbsp;секунды и&nbsp;доводит до&nbsp;сделки, пока вы спите, отдыхаете или занимаетесь главным</p>
       <div class="counter"><b id="cnt">0</b><span>заявок обработано, пока вы читали этот блок</span></div>
     </div>
@@ -820,7 +851,7 @@ html,body{overflow-x:clip}
     <div>
       <h2 class="rv">Умная. Дерзкая. <span class="g">С&nbsp;юмором</span></h2>
       <p class="lead rv">Вера говорит языком Чехова, Довлатова и&nbsp;Ильфа с&nbsp;Петровым. С&nbsp;ней приятно переписываться, поэтому у&nbsp;вас покупают</p>
-      <p class="lead rv" style="color:var(--ink)"><b>Напишите ей прямо сейчас.</b> Попробуйте возразить, поторговаться или сказать «ты скучная» - и&nbsp;посмотрите, как она выкрутится</p>
+      <p class="lead rv chat-cta" style="color:var(--ink)"><b>Напишите или наговорите ей сообщение.</b> Попробуйте возразить, поторговаться или сказать «ты скучная» - и&nbsp;посмотрите, как она выкрутится</p>
     </div>
     <div class="phone rv">
       <div class="phone-head"><img src="assets/images/team/vera.jpg" width="700" height="840" alt=""><div><b>Вера</b><span>● онлайн, отвечает за&nbsp;секунды</span></div></div>
@@ -833,14 +864,14 @@ html,body{overflow-x:clip}
 <section id="case" class="rule">
   <div class="wrap">
     <div class="label rv">Живой кейс</div>
-    <h2 class="rv">Tallora поверила <span class="g">в&nbsp;Веру</span></h2>
+    <div class="case-brand case-top rv"><img src="assets/images/tallora_logo.png" alt="Tallora"><span>обувь для высоких девушек · <a class="link" href="https://tallora.ru/?utm_source=optima.altaiweb.online&utm_medium=landing&utm_campaign=main_2026&utm_content=case_tallora" target="_blank" rel="noopener">tallora.ru ↗</a></span></div>
     <div class="case">
       <div class="rv">
-        <div class="case-brand"><img src="assets/images/tallora_logo.png" alt="Tallora"><span>обувь для высоких девушек · <a class="link" href="https://tallora.ru/?utm_source=optima.altaiweb.online&utm_medium=landing&utm_campaign=main_2026&utm_content=case_tallora" target="_blank" rel="noopener">tallora.ru ↗</a></span></div>
+        <h3 class="case-h">Tallora поверила в&nbsp;Веру</h3>
         <ul class="bsr">
           <li><b>Было</b>Сложные размерные сетки, десятки однотипных вопросов о&nbsp;посадке, клиенты уходят, пока ждут ответа менеджера</li>
           <li><b>Сделали</b>Подключили Веру к&nbsp;каталогу сайта, МойСклад и&nbsp;amoCRM, запустили в&nbsp;WhatsApp, Telegram, MAX и&nbsp;Instagram</li>
-          <li><b>Стало</b><span class="case-big">+40%</span><span class="case-sub">конверсии в&nbsp;диалоги</span>Мгновенная консультация по&nbsp;размеру и&nbsp;колодке и&nbsp;доведение до&nbsp;оплаты без скриптов и&nbsp;потери контекста</li>
+          <li><b>Стало</b><div class="c40"><span class="case-big">+40%</span><span class="case-sub">конверсии в&nbsp;диалоги</span></div><span>Мгновенная консультация по&nbsp;размеру и&nbsp;колодке и&nbsp;доведение до&nbsp;оплаты без скриптов и&nbsp;потери контекста</span></li>
         </ul>
       </div>
       <div class="rv">
@@ -880,12 +911,12 @@ html,body{overflow-x:clip}
   <div class="wrap">
     <h2 class="rv"><span class="g">Доверяй,</span> но&nbsp;проверяй</h2>
     <div class="cstep rv">
-      <h3 class="cbig">Все переписки клиентов отражаются в&nbsp;вашем личном кабинете</h3>
+      <h3 class="cbig">Все переписки с&nbsp;клиентами отражаются<br>в&nbsp;вашем личном кабинете</h3>
       <img class="deskshot" src="assets/images/cabinet-desktop.webp" width="2000" height="938" alt="Личный кабинет ALTAI Optima: все диалоги из Instagram, Telegram и WhatsApp в одном окне" loading="lazy">
     </div>
     <div class="cstep cstep2 rv">
       <div>
-        <h3 class="cbig">Все мессенджеры в&nbsp;одном окне. <span class="g">Без VPN</span></h3>
+        <h3 class="cbig">Система одного окна. <span class="g">Без VPN</span></h3>
         <p class="cnote">Подхватывайте диалог у&nbsp;Веры в&nbsp;один клик и&nbsp;возвращайте обратно - с&nbsp;компьютера или из&nbsp;приложения в&nbsp;телефоне</p>
       </div>
       <img class="appshot2" src="assets/images/app-dashboard.webp" width="920" height="2000" alt="Приложение ALTAI Optima: результаты Веры за 30 дней" loading="lazy">
@@ -899,7 +930,7 @@ html,body{overflow-x:clip}
       <div class="rv"><b>Строго по&nbsp;фактам</b><p>Только ваша база знаний. Новое уточняет у&nbsp;команды и&nbsp;запоминает навсегда</p></div>
       <div class="rv"><b>Старт с&nbsp;одобрения</b><p>В&nbsp;первые дни каждый ответ подтверждает ваш менеджер</p></div>
       <div class="rv"><b>Последнее слово за&nbsp;вами</b><p>Автопилот включаем после вашей проверки</p></div>
-      <div class="rv"><b>Защита данных</b><p>Серверы в&nbsp;Москве, 152-ФЗ, договор и&nbsp;NDA</p></div>
+      <div class="rv"><b class="gtxt">Защита данных</b><p>Серверы в&nbsp;Москве, 152-ФЗ, договор и&nbsp;NDA</p></div>
     </div>
   </div>
 </section>
@@ -939,7 +970,7 @@ html,body{overflow-x:clip}
 <!-- 3. КОМАНДА ПОДРОБНО -->
 <section id="team" class="rule">
   <div class="wrap">
-    <h2 class="rv">У&nbsp;Веры есть <span class="g">крутая команда</span></h2>
+    <h2 class="rv">У&nbsp;Веры есть<br><span class="g">сильная команда</span></h2>
     <p class="lead rv">Комплексный подход к&nbsp;оптимизации ваших процессов благодаря команде профессионалов. Шесть коллег берут финансы, склад, бухгалтерию, контент, поиск клиентов и&nbsp;договоры. Все работают на&nbsp;общих данных компании и&nbsp;передают друг другу задачи. Нажмите на&nbsp;пропуск, чтобы перевернуть его обратно</p>
     <div class="badges">
       <div class="badge rv" tabindex="0"><div class="bi">
@@ -977,13 +1008,14 @@ html,body{overflow-x:clip}
 <!-- WIN-WIN -->
 <section id="winwin" class="rule">
   <div class="wrap">
-    <h2 class="rv">Вместе с&nbsp;людьми, <span class="g">в&nbsp;помощь людям</span></h2>
-    <p class="lead rv">Ваши менеджеры крутые, а&nbsp;рутину теперь можно спокойно делегировать</p><p class="wwbig rv">Win=win: <span class="g">человечность + технологичность</span></p>
+    <h2 class="rv h2line"><span>Вместе с&nbsp;людьми,</span><br><span class="g">в&nbsp;помощь людям</span></h2>
+    <p class="lead rv">Ваши менеджеры крутые, а&nbsp;рутину теперь<br>можно спокойно делегировать</p>
     <div class="ww">
       <div class="rv"><div class="who">Команде</div><p>Уходят рутина, ночные смены и&nbsp;бесконечные таблицы. Люди решают сложное, общаются с&nbsp;ключевыми клиентами и&nbsp;растут</p></div>
       <div class="rv"><div class="who">Бизнесу</div><p>Рост без раздувания штата. Процессы работают 24/7, а&nbsp;нагрузка на&nbsp;ФОТ остаётся прежней с&nbsp;каждой новой задачей</p></div>
       <div class="rv"><div class="who">Клиентам</div><p>Ответ за&nbsp;минуту в&nbsp;любое время, точные цифры, документы и&nbsp;сроки сразу, без «уточню завтра»</p></div>
     </div>
+    <p class="wwbig rv">Win=win <span class="g">человечность + технологичность</span></p>
   </div>
 </section>
 
@@ -992,7 +1024,6 @@ html,body{overflow-x:clip}
   <div class="wrap trial-grid">
     <div>
       <h2>Попробуйте Веру <span class="g2">за&nbsp;0&nbsp;<span class="rub">₽</span></span></h2>
-      <p class="lead">Соберём Веру на&nbsp;данных вашей компании и&nbsp;пришлём ссылку: переписывайтесь с&nbsp;ней как клиент и&nbsp;как руководитель</p>
       <ol class="how">
         <li><div><b>Оставьте сайт и&nbsp;контакт</b>Хватит ссылки на&nbsp;сайт, Instagram или карточку на&nbsp;маркетплейсе</div></li>
         <li><div><b>Через сутки - ваша Вера</b>Знает ваши товары, цены и&nbsp;условия</div></li>
@@ -1002,8 +1033,7 @@ html,body{overflow-x:clip}
     </div>
     <div class="form-card">
       <form id="trialForm" onsubmit="handleTrialSubmit(event)">
-        <h3>Давайте познакомимся, чтобы собрать для&nbsp;вас демо-стенд Веры</h3>
-        <p class="sub">Ответим в&nbsp;течение дня в&nbsp;удобном мессенджере</p>
+        <h3>Соберём Веру на&nbsp;данных вашей компании и&nbsp;пришлём ссылку: переписывайтесь с&nbsp;ней как клиент и&nbsp;как руководитель</h3>
         <div class="f2">
           <div class="f"><label for="trialName">Ваше имя</label><input id="trialName" name="name" required placeholder="Алексей"></div>
           <div class="f"><label for="trialSite">Сайт</label><input id="trialSite" name="site" required placeholder="example.ru"></div>
@@ -1044,7 +1074,7 @@ html,body{overflow-x:clip}
         <li>Пассивный доход, пока Вера работает</li>
         <li>Вложений 0&nbsp;₽, потолка дохода нет</li>
         <li>Одна дата выплат - 11-е число</li>
-        <li>Рекрутер, хедхантер, кадровое агентство или White Label</li>
+        <li>Рекрутер, хедхантер, кадровое агентство<br>или White Label</li>
       </ul>
     </div>
   </div>
