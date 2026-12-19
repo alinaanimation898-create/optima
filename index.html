@@ -537,6 +537,33 @@ h3{font-size:clamp(18px,1.6vw,21px)}
   .badge{height:400px}.bf img{height:260px}
   .ww{gap:24px}
 }
+
+/* mobile v2: сравнение карточками и компактные блоки */
+@media(max-width:600px){
+  #compare table,#compare tbody{display:block}
+  #compare tr:first-child{display:none}
+  #compare tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:14px 16px;margin-bottom:10px;background:#fff;border-radius:18px;box-shadow:0 6px 20px rgba(4,44,83,.06)}
+  #compare td{display:block;border:0;padding:0;font-size:14px;line-height:1.35}
+  #compare td:first-child{grid-column:1/-1;font-weight:700;color:var(--ink);font-size:15px;margin-bottom:6px}
+  #compare td:nth-child(2)::before,#compare td:nth-child(3)::before{display:block;font:700 10px var(--sans);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+  #compare td:nth-child(2){color:var(--mute)}
+  #compare td:nth-child(2)::before{content:'Менеджер';color:#94a3b8}
+  #compare td:nth-child(3){color:var(--sky);font-weight:700}
+  #compare td:nth-child(3)::before{content:'Вера';color:var(--sky)}
+  .case-big{font-size:64px!important}
+  .bsr li{padding:14px 0}
+  .ww{grid-template-columns:1fr!important;gap:18px}
+  .ww>div{padding:0}
+  .ww .who{font-size:20px!important;margin-bottom:4px}
+  .cab-list li,.cab-list>div{gap:12px}
+  .vpn p{font-size:15px}
+  .vpn ul{gap:6px}
+  .trust{gap:14px}
+  .trust b{font-size:16px}
+  .trust p{font-size:14px}
+  h3{font-size:17px}
+  p,li{font-size:15px}
+}
 </style>
 </head>
 <body>
