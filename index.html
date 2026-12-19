@@ -854,8 +854,20 @@ html,body{overflow-x:clip}
   .mw{top:56px!important}
   .custom{padding:24px 20px;text-align:center;justify-items:center}
   .badge,.badge .bi{height:470px!important}
-  .badges .bb,.badges .bf{padding:18px 14px!important}
+  .badges .bb{padding:18px 14px!important}
   .badges .bb ul li{padding:6px 0!important}
+}
+
+/* правки 17 */
+.bn{flex-direction:column;align-items:flex-start!important;gap:4px;justify-content:flex-start!important}
+.bf{border:0!important}
+#tariffs .custom{padding:40px 32px!important;gap:20px}
+#tariffs .custom .ca{font-size:clamp(24px,2.4vw,30px)!important;margin:0}
+@media(max-width:600px){
+  #tariffs .custom{padding:32px 22px!important;gap:18px}
+  #tariffs{padding-bottom:24px!important}
+  .badges .bn{padding:12px 14px 4px}.badges .bt{padding:0 14px}
+  .badges .bn b{font-size:18px}
 }
 </style>
 </head>
@@ -1087,7 +1099,7 @@ html,body{overflow-x:clip}
         <p class="giftq gift-out rv"><span class="g">Первый месяц подписки</span> в&nbsp;подарок</p>
     <div class="custom rv">
       <div><p class="cq">Своя CRM, сезонный бизнес, плавающий поток заявок или&nbsp;особые задачи?</p></div><p class="ca"><span class="g">Всё решим</span></p>
-      <a class="btn btn-ghost" data-cta="tariffs_talk" href="https://t.me/altaioptima" target="_blank" rel="noopener">Обсудить с&nbsp;менеджером</a>
+      <a class="btn btn-ghost" data-cta="tariffs_talk" href="https://t.me/altaioptima" target="_blank" rel="noopener">Обсудить задачу</a>
     </div>
   </div>
 </section>
@@ -1352,10 +1364,10 @@ async function handleTrialSubmit(e){
 <script>
 (function(){
   var secs=[].slice.call(document.querySelectorAll('section.rule')).filter(function(s){return !s.hidden});
-  var x=0.15,rnd=Math.random;
+  var x=0.05,rnd=Math.random;
   secs.forEach(function(sec,i){
-    var nx=0.1+rnd()*0.8,W=sec.clientWidth||1000,H=80,pts='',k,N=70;
-    var c1=rnd()*W,c2=rnd()*W;
+    var nx=(20+rnd()*40)/(sec.clientWidth||1000),W=sec.clientWidth||1000,H=80,pts='',k,N=70;
+    var c1=(.3+rnd()*.7)*W,c2=(.2+rnd()*.8)*W;
     for(k=0;k<=N;k++){
       var t=k/N,px=(1-t)*(1-t)*(1-t)*x*W+3*(1-t)*(1-t)*t*c1+3*(1-t)*t*t*c2+t*t*t*nx*W;
       var py=t*H+(rnd()-.5)*10,r=(.6+rnd()*1.8).toFixed(1),o=(.25+rnd()*.65).toFixed(2);
