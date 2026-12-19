@@ -953,6 +953,11 @@ img[src*="team/nika"]{object-position:32% 20%!important}
 .nt{animation:ntin 1s cubic-bezier(.22,.61,.36,1) both!important;overflow:hidden}
 @keyframes ntin{0%{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-bottom:-8px;transform:translateY(-10px) scale(.97)}45%{opacity:0;transform:translateY(-10px) scale(.97)}100%{opacity:1;max-height:160px;margin-bottom:0;transform:none}}
 .nt em{transition:background .5s ease,color .5s ease!important}
+
+/* Tallora: ссылка и подпись столбиком справа от логотипа, по нижней границе */
+.case-brand{flex-wrap:nowrap!important;align-items:flex-end!important}
+.case-brand .cb-r{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.2}
+.case-brand .cb-r .cb-d{flex-basis:auto!important;width:auto!important;font-size:13px!important;color:var(--mute);margin:0!important;line-height:1.2}
 </style>
 </head>
 <body>
@@ -1084,7 +1089,7 @@ img[src*="team/nika"]{object-position:32% 20%!important}
 <section id="case" class="rule">
   <div class="wrap">
     <div class="label rv">Живой пример Веры</div>
-    <div class="case-brand case-top rv"><img src="assets/images/tallora_logo.png" alt="Tallora"><a class="link" href="https://tallora.ru/?utm_source=optima.altaiweb.online&utm_medium=landing&utm_campaign=main_2026&utm_content=case_tallora" target="_blank" rel="noopener">tallora.ru&nbsp;↗</a><span class="cb-d">обувь для высоких девушек</span></div>
+    <div class="case-brand case-top rv"><img src="assets/images/tallora_logo.png" alt="Tallora"><div class="cb-r"><a class="link" href="https://tallora.ru/?utm_source=optima.altaiweb.online&utm_medium=landing&utm_campaign=main_2026&utm_content=case_tallora" target="_blank" rel="noopener">tallora.ru&nbsp;↗</a><span class="cb-d">магазин обуви</span></div></div>
     <div class="case">
       <div class="rv">
         
