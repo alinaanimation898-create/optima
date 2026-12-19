@@ -692,7 +692,7 @@ footer .legal{display:block!important;margin-top:36px;font-size:11px;opacity:.38
 .gift{display:inline-block;margin-top:6px;font:800 clamp(20px,2.4vw,28px) var(--sans);background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap}
 .plan:not(.hit) h3{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:22px}
 .plan.hit h3{font-size:22px}
-#winwin h2{font-size:clamp(40px,7vw,88px)!important}
+#winwin h2{font-size:clamp(28px,5vw,44px)!important}
 .wwbig{margin-top:24px;font:800 clamp(24px,3.4vw,44px)/1.15 var(--sans);color:var(--ink)}
 .rub{font-family:Inter,system-ui,sans-serif;font-weight:800}
 #trialForm label:has(+#trialChannel),#chs{display:none!important}
@@ -774,6 +774,29 @@ html,body{overflow-x:clip}
 .wwbig{font-family:var(--head)!important;font-size:clamp(36px,5vw,64px)!important;text-align:center}
 .form-card h3{font-size:17px!important;font-weight:600!important;line-height:1.4}
 .nw{white-space:nowrap}
+
+/* правки 10 */
+.storm{height:auto!important;min-height:440px;overflow:visible!important}
+.storm-in{position:relative!important;inset:auto!important}
+.nt{animation:fly .7s cubic-bezier(.2,.9,.25,1.1) both!important}
+@keyframes fly{from{opacity:0;transform:translate(var(--fx,0),var(--fy,-40px)) rotate(var(--fr,0)) scale(.85)}to{opacity:1;transform:none}}
+.rest{overflow:hidden}
+.counter{align-items:center!important}
+.counter span{line-height:1.4}
+.mq-row.rev span{font:700 clamp(15px,1.4vw,20px) var(--sans)!important}
+.cbig{font:700 clamp(19px,1.7vw,22px)/1.35 var(--sans)!important}
+.custom{display:grid!important;grid-template-columns:1fr auto auto;gap:16px 40px;align-items:center}
+.cq{font-size:clamp(17px,1.6vw,20px);color:var(--ink-2);max-width:38ch;margin:0}
+.ca{font:800 clamp(28px,3vw,40px) var(--head);margin:0;white-space:nowrap}
+@media(max-width:760px){.custom{grid-template-columns:1fr}}
+.ww{grid-template-columns:repeat(3,1fr)!important;gap:40px!important;margin-top:56px!important}
+.ww>div{display:block!important;border-top:none!important;padding:0!important}
+.ww .who{font:800 clamp(28px,3vw,40px) var(--head)!important;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin:0 0 14px!important}
+@media(max-width:760px){.ww{grid-template-columns:1fr!important;gap:28px!important}}
+/* млечный путь единой дорогой */
+.rule::before{content:none!important}
+.mw{position:absolute;left:0;right:0;top:-40px;height:80px;pointer-events:none;z-index:0}
+.mw svg{width:100%;height:100%;display:block}
 </style>
 </head>
 <body>
@@ -952,12 +975,12 @@ html,body{overflow-x:clip}
   <div class="wrap">
     <h2 class="rv"><span class="g">Доверяй,</span> но&nbsp;проверяй</h2>
     <div class="cstep rv">
-      <h3 class="cbig">Все переписки с&nbsp;клиентами отражаются<br>в&nbsp;вашем личном кабинете</h3>
+      <h3 class="cbig">Все переписки с&nbsp;клиентами в&nbsp;вашем личном кабинете. <span class="g">Без VPN</span></h3>
       <img class="deskshot" src="assets/images/cabinet-desktop.webp?v=2" width="2000" height="938" alt="Личный кабинет ALTAI Optima: все диалоги из Instagram, Telegram и WhatsApp в одном окне" loading="lazy">
     </div>
     <div class="cstep cstep2 rv">
       <div>
-        <h3 class="cbig">Система одного окна. <span class="g">Без VPN</span></h3>
+        <h3 class="cbig">Система одного окна</h3>
         <p class="cnote">Подхватывайте диалог у&nbsp;Веры в&nbsp;один клик и&nbsp;возвращайте обратно, проводите с&nbsp;ней планёрку и&nbsp;следите за&nbsp;результатами</p>
       </div>
       <img class="appshot2" src="assets/images/app-dashboard.webp" width="920" height="2000" alt="Приложение ALTAI Optima: результаты Веры за 30 дней" loading="lazy">
@@ -1003,7 +1026,7 @@ html,body{overflow-x:clip}
     
     <p class="gift-line rv"><b class="gift">Первый месяц подписки в&nbsp;подарок</b></p>
     <div class="custom rv">
-      <p><b>Своя CRM, сезонный бизнес, плавающий поток заявок или особые задачи? Всё решим</b></p>
+      <p class="cq">Своя CRM, сезонный бизнес, плавающий поток заявок или&nbsp;особые задачи?</p><p class="ca"><span class="g">Всё решим</span></p>
       <a class="btn btn-ghost" data-cta="tariffs_talk" href="https://t.me/altaioptima" target="_blank" rel="noopener">Обсудить с&nbsp;менеджером</a>
     </div>
   </div>
@@ -1051,7 +1074,6 @@ html,body{overflow-x:clip}
   <div class="wrap">
     <h2 class="rv h2line"><span>Вместе с&nbsp;людьми,</span><br><span class="g">в&nbsp;помощь людям</span></h2>
     <p class="lead rv">Ваши менеджеры крутые, а&nbsp;рутину теперь<br>можно спокойно делегировать</p>
-    <p class="wwtop rv">Человечность + технологичность</p>
     <div class="ww">
       <div class="rv"><div class="who">Команде</div><p>Уходят рутина, ночные смены и&nbsp;бесконечные таблицы. Люди решают сложное, общаются с&nbsp;ключевыми клиентами и&nbsp;растут</p></div>
       <div class="rv"><div class="who">Бизнесу</div><p>Рост без раздувания штата. Процессы работают 24/7, а&nbsp;нагрузка на&nbsp;ФОТ остаётся прежней с&nbsp;каждой новой задачей</p></div>
@@ -1189,11 +1211,11 @@ window.addEventListener('load',function(){
   var KEYS=Object.keys(I);
   function one(){
     var ch=KEYS[Math.floor(Math.random()*KEYS.length)],m=MSG[Math.floor(Math.random()*MSG.length)],nm=NAMES[Math.floor(Math.random()*NAMES.length)];
-    var d=document.createElement('div');d.className='nt';
+    var d=document.createElement('div');d.className='nt';var ang=Math.random()*Math.PI*2;d.style.setProperty('--fx',Math.round(Math.cos(ang)*260)+'px');d.style.setProperty('--fy',Math.round(Math.sin(ang)*160)+'px');d.style.setProperty('--fr',Math.round((Math.random()-.5)*16)+'deg');
     d.innerHTML='<div class="ap">'+I[ch]+'</div><div class="nb"><div class="nh"><span>'+ch.toUpperCase()+'</span><time>сейчас</time></div><b>'+nm+'</b><p>'+m[0]+'</p><em>Вера печатает…</em></div>';
     box.insertBefore(d,box.firstChild);
     setTimeout(function(){var e=d.querySelector('em');e.textContent='✓ Вера: '+m[1];e.classList.add('ok');n++;cnt.textContent=n},700+Math.random()*600);
-    while(box.children.length>8)box.removeChild(box.lastChild);
+    while(box.children.length>4)box.removeChild(box.lastChild);
   }
   function loop(){if(!run)return;one();setTimeout(loop,650+Math.random()*700)}
   new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!run){run=true;loop()}else if(!v)run=false},{threshold:.15}).observe(box);
@@ -1267,5 +1289,24 @@ async function handleTrialSubmit(e){
 }
 </script>
 <script src="assets/js/altai-consent.js?v=20261130" defer></script>
+<script>
+(function(){
+  var secs=[].slice.call(document.querySelectorAll('section.rule')).filter(function(s){return !s.hidden});
+  var x=0.15,rnd=Math.random;
+  secs.forEach(function(sec,i){
+    var nx=0.1+rnd()*0.8,W=sec.clientWidth||1000,H=80,pts='',k,N=70;
+    var c1=rnd()*W,c2=rnd()*W;
+    for(k=0;k<=N;k++){
+      var t=k/N,px=(1-t)*(1-t)*(1-t)*x*W+3*(1-t)*(1-t)*t*c1+3*(1-t)*t*t*c2+t*t*t*nx*W;
+      var py=t*H+(rnd()-.5)*10,r=(.6+rnd()*1.8).toFixed(1),o=(.25+rnd()*.65).toFixed(2);
+      pts+='<circle cx="'+px.toFixed(0)+'" cy="'+py.toFixed(1)+'" r="'+r+'" fill="#3b82c4" opacity="'+o+'"/>';
+      if(rnd()<.06){var sx=px+(rnd()-.5)*40,sy=py+(rnd()-.5)*20;pts+='<path d="M'+sx+' '+(sy-6)+'L'+(sx+1.2)+' '+(sy-1.2)+'L'+(sx+6)+' '+sy+'L'+(sx+1.2)+' '+(sy+1.2)+'L'+sx+' '+(sy+6)+'L'+(sx-1.2)+' '+(sy+1.2)+'L'+(sx-6)+' '+sy+'L'+(sx-1.2)+' '+(sy-1.2)+'Z" fill="#60b4ee"/>'}
+    }
+    var d=document.createElement('div');d.className='mw';d.setAttribute('aria-hidden','true');
+    d.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">'+pts+'</svg>';
+    sec.style.position='relative';sec.insertBefore(d,sec.firstChild);x=nx;
+  });
+})();
+</script>
 </body>
 </html>
