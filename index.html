@@ -477,6 +477,9 @@ h3{font-size:clamp(18px,1.6vw,21px)}
 .cabwrap{position:relative;padding-bottom:40px}
 .appshot{position:absolute;right:-18px;bottom:0;width:30%;max-width:230px;border-radius:30px;border:6px solid #0f172a;box-shadow:0 30px 60px rgba(4,44,83,.3)}
 @media(max-width:560px){.cabwrap{padding-bottom:0}.appshot{position:static;width:70%;margin:24px auto 0}}
+.deskshot{width:100%;border-radius:22px;box-shadow:0 24px 60px rgba(4,44,83,.16)}
+.cabwrap .appshot{width:22%;right:-10px}
+@media(max-width:560px){.cabwrap .appshot{width:70%}}
 </style>
 </head>
 <body>
@@ -665,20 +668,7 @@ h3{font-size:clamp(18px,1.6vw,21px)}
       <ul><li>Одно окно вместо десяти вкладок</li><li>Подхватить диалог в&nbsp;один клик</li><li>Работает без VPN</li><li>Вся история клиента рядом</li></ul>
     </div>
     <div class="cab">
-      <div class="cabwrap"><div class="cabmock rv" role="img" aria-label="Личный кабинет ALTAI Optima: все диалоги из мессенджеров в одном окне">
-        <div class="cm-top"><span></span><span></span><span></span><b>Кабинет ALTAI Optima · Диалоги</b></div>
-        <div class="cm-body">
-          <div class="cm-list"><div class="cr"><i style="background:#22c55e">WA</i><div><b class="bl">Анна К.</b><span class="bl">Готова оплатить, пришлите счёт</span></div><em class="">оплачено</em></div><div class="cr"><i style="background:#229ED9">TG</i><div><b class="bl">Илья</b><span class="bl">Нужна смета до 9:00</span></div><em class="">КП отправлено</em></div><div class="cr on"><i style="background:#e1306c">IG</i><div><b class="bl">Мария</b><span class="bl">Есть 42 размер?</span></div><em class="me">подхвачен</em></div><div class="cr"><i style="background:#00aaff">AV</i><div><b class="bl">Алексей</b><span class="bl">Заберу сегодня самовывозом</span></div><em class="">бронь</em></div><div class="cr"><i style="background:#7c3aed">MX</i><div><b class="bl">Ольга</b><span class="bl">Можно на субботу?</span></div><em class="">записана</em></div></div>
-          <div class="cm-chat">
-            <div class="cm-h"><i style="background:#e1306c">IG</i><b class="bl">Мария</b><small>Instagram · диалог подхвачен вами</small></div>
-            <div class="cm-m u bl">Здравствуйте! Есть 42 размер в бежевом?</div>
-            <div class="cm-m v"><small>Вера</small><span class="bl">Есть, последние две пары. Отправляю фото на ноге)</span></div>
-            <div class="cm-m u bl">А можно скидку, если возьму две?</div>
-            <div class="cm-m me"><small>Вы, из кабинета</small><span class="bl">Конечно, −10% на вторую пару. Оформить?</span></div>
-            <div class="cm-in">Ответить клиенту в Instagram… <b>Без VPN</b></div>
-          </div>
-        </div>
-      </div>
+      <div class="cabwrap"><img class="deskshot rv" src="assets/images/cabinet-desktop.webp" width="2000" height="938" alt="Личный кабинет ALTAI Optima: все диалоги из Instagram, Telegram и WhatsApp в одном окне" loading="lazy">
       <img class="appshot rv" src="assets/images/app-dashboard.webp" width="920" height="2000" alt="Приложение ALTAI Optima: результаты Веры за 30 дней" loading="lazy">
       </div>
       <ul class="cab-list rv">
