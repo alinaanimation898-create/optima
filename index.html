@@ -842,6 +842,21 @@ html,body{overflow-x:clip}
 
 #trial .mw circle,#trial .mw path{fill:#fff}
 @media(max-width:600px){.badges *{font-size:12px!important;line-height:1.35!important}.badges h3,.badges b{font-size:14px!important}}
+
+/* правки 16 */
+.stats>div{display:flex;flex-direction:column}
+.stats b{line-height:1.1!important;min-height:1.1em;margin-bottom:12px}
+.case-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.case-top .cb-d{flex-basis:100%;color:#64748b}
+.gift-out{margin:40px 0 0!important;text-align:center}
+.custom{border:1px solid #cfe3f3;border-radius:24px;padding:28px 32px;margin-top:18px!important;background:rgba(255,255,255,.35)}
+@media(max-width:600px){
+  .mw{top:56px!important}
+  .custom{padding:24px 20px;text-align:center;justify-items:center}
+  .badge,.badge .bi{height:470px!important}
+  .badges .bb,.badges .bf{padding:18px 14px!important}
+  .badges .bb ul li{padding:6px 0!important}
+}
 </style>
 </head>
 <body>
@@ -973,7 +988,7 @@ html,body{overflow-x:clip}
 <section id="case" class="rule">
   <div class="wrap">
     <div class="label rv">Живой пример Веры</div>
-    <div class="case-brand case-top rv"><img src="assets/images/tallora_logo.png" alt="Tallora"><span>обувь для высоких девушек · <a class="link" href="https://tallora.ru/?utm_source=optima.altaiweb.online&utm_medium=landing&utm_campaign=main_2026&utm_content=case_tallora" target="_blank" rel="noopener">tallora.ru&nbsp;↗</a></span></div>
+    <div class="case-brand case-top rv"><img src="assets/images/tallora_logo.png" alt="Tallora"><a class="link" href="https://tallora.ru/?utm_source=optima.altaiweb.online&utm_medium=landing&utm_campaign=main_2026&utm_content=case_tallora" target="_blank" rel="noopener">tallora.ru&nbsp;↗</a><span class="cb-d">обувь для высоких девушек</span></div>
     <div class="case">
       <div class="rv">
         
@@ -1069,8 +1084,9 @@ html,body{overflow-x:clip}
       <div class="plan"><h3>Империя</h3><div class="pr">89 000 ₽</div><div class="pm">в месяц · до 60 000 сообщений</div><div class="pl">Интеграция 25&nbsp;000&nbsp;₽ в&nbsp;первый месяц</div></div>
     </div>
     
-        <div class="custom rv">
-      <div><p class="giftq"><span class="g">Первый месяц подписки</span> в&nbsp;подарок</p><p class="cq">Своя CRM, сезонный бизнес, плавающий поток заявок или&nbsp;особые задачи?</p></div><p class="ca"><span class="g">Всё решим</span></p>
+        <p class="giftq gift-out rv"><span class="g">Первый месяц подписки</span> в&nbsp;подарок</p>
+    <div class="custom rv">
+      <div><p class="cq">Своя CRM, сезонный бизнес, плавающий поток заявок или&nbsp;особые задачи?</p></div><p class="ca"><span class="g">Всё решим</span></p>
       <a class="btn btn-ghost" data-cta="tariffs_talk" href="https://t.me/altaioptima" target="_blank" rel="noopener">Обсудить с&nbsp;менеджером</a>
     </div>
   </div>
