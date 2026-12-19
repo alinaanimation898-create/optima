@@ -685,6 +685,23 @@ footer .legal{display:block!important;margin-top:36px;font-size:11px;opacity:.38
 .custom p{max-width:56ch;color:var(--ink-2)}
 .custom b{color:var(--ink)}
 .btn-ghost{background:none;color:var(--sky);box-shadow:inset 0 0 0 2px var(--sky)}
+
+/* правки 19 */
+.crown{background:none!important;color:var(--ink)!important;padding:0!important;top:-26px!important;font-size:12px!important}
+.gift{display:inline-block;margin-top:6px;font:800 clamp(20px,2.4vw,28px) var(--sans);background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap}
+.plan:not(.hit) h3{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:22px}
+.plan.hit h3{font-size:22px}
+#winwin h2{font-size:clamp(40px,7vw,88px)!important}
+.wwbig{margin-top:24px;font:800 clamp(24px,3.4vw,44px)/1.15 var(--sans);color:var(--ink)}
+.rub{font-family:Inter,system-ui,sans-serif;font-weight:800}
+#trialForm label:has(+#trialChannel),#chs{display:none!important}
+.cmp{position:relative;z-index:0;margin-top:48px;padding:8px 0}
+.cmp::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:rgba(255,255,255,.55);z-index:-1}
+.cr2{grid-template-columns:1.4fr 1fr 1fr!important;align-items:center!important}
+.cr2 .cl{grid-column:auto!important;margin:0!important;color:var(--ink)!important;font-weight:600}
+.cr2.ch .cl{display:block!important}
+@media(max-width:600px){.cr2{gap:10px!important}.cl{font-size:13px!important}.cm{font-size:13px!important}.cv{font-size:15px!important}.cr2.ch .cm,.cr2.ch .cv{font-size:15px!important}}
+html,body{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -706,13 +723,13 @@ footer .legal{display:block!important;margin-top:36px;font-size:11px;opacity:.38
 <!-- 1. КОМАНДА: ВСТУПЛЕНИЕ -->
 <section class="hero">
   <div class="wrap">
-    <h1>ИИ-команда <span class="g">мечты</span> уже вышла на&nbsp;работу</h1>
-    <p class="lead">Лучшие в&nbsp;Галактике. Забирают рутину у&nbsp;людей и&nbsp;освобождают время на&nbsp;главное!</p>
+    <h1>ИИ-команда <span class="g">мечты</span> вашей выручки</h1>
+    <p class="lead">Лучшие в&nbsp;Галактике. Забирают рутину у&nbsp;людей и&nbsp;освобождают время на&nbsp;важные задачи!</p>
     <div class="lineup">
       <figure class="rv"><img src="assets/images/team/yakov.jpg" width="700" height="840" alt="Яков, ИИ-финансист Altai Optima"><figcaption><b>Яков</b>финансист</figcaption></figure>
       <figure class="rv"><img src="assets/images/team/petr.jpg" width="700" height="840" alt="Пётр, ИИ-кладовщик Altai Optima"><figcaption><b>Пётр</b>склад</figcaption></figure>
       <figure class="rv"><img src="assets/images/team/zinaida.jpg" width="700" height="840" alt="Зинаида, ИИ-бухгалтер Altai Optima"><figcaption><b>Зинаида</b>бухгалтер</figcaption></figure>
-      <figure class="rv lead-p"><span class="crown">★ сотрудник века</span><img src="assets/images/team/vera.jpg" width="700" height="840" alt="Вера, ИИ-продавец Altai Optima"><figcaption><b>Вера</b>продавец</figcaption></figure>
+      <figure class="rv lead-p"><span class="crown">Звезда команды</span><img src="assets/images/team/vera.jpg" width="700" height="840" alt="Вера, ИИ-продавец Altai Optima"><figcaption><b>Вера</b>продавец</figcaption></figure>
       <figure class="rv"><img src="assets/images/team/mark.jpg" width="700" height="840" alt="Марк, ИИ-SMM-специалист Altai Optima"><figcaption><b>Марк</b>SMM</figcaption></figure>
       <figure class="rv"><img src="assets/images/team/nika.jpg" width="700" height="840" alt="Ника, ИИ-специалист по поиску клиентов Altai Optima"><figcaption><b>Ника</b>поиск клиентов</figcaption></figure>
       <figure class="rv"><img src="assets/images/team/lev.jpg" width="700" height="840" alt="Лев, ИИ-юрист Altai Optima"><figcaption><b>Лев</b>юрист</figcaption></figure>
@@ -756,7 +773,7 @@ footer .legal{display:block!important;margin-top:36px;font-size:11px;opacity:.38
 <!-- ДЕНЬГИ -->
 <section id="money" class="rule">
   <div class="wrap">
-    <h2 class="rv">Вера в&nbsp;вашу <span class="g">выручку</span></h2>
+    <h2 class="rv"><span class="g">Вера</span> в&nbsp;вашу выручку</h2>
     <div class="money">
       <div class="rv"><div class="n">100%</div><div class="u">заявок с&nbsp;ответом</div><p>Отвечает за&nbsp;60&nbsp;секунд днём, ночью и&nbsp;в&nbsp;праздники. Клиент покупает у&nbsp;вас, пока конкуренты спят или ищут менеджера</p></div>
       <div class="rv"><div class="n">1-7</div><div class="u">дней до&nbsp;повторного касания</div><p>Мягко пишет первой через день или неделю, снимает сомнения и&nbsp;доводит переписку до&nbsp;оплаты и&nbsp;записи</p></div>
@@ -770,12 +787,12 @@ footer .legal{display:block!important;margin-top:36px;font-size:11px;opacity:.38
     <h2 class="rv">Лучший <span class="g">менеджер по&nbsp;продажам</span> в&nbsp;Галактике</h2>
     <p class="lead rv">Чат-бот выдаёт кнопки и&nbsp;шаблоны. Вера работает как сотрудник отдела продаж: с&nbsp;планом, планёрками, отчётами и&nbsp;обратной связью от&nbsp;руководителя</p>
     <div class="day">
-      <div class="rv"><time>09:00</time><h3>Планёрка</h3><p>Присылает вам в&nbsp;Telegram план на&nbsp;день: кому дописать, кого вернуть, какие брони горят</p></div>
-      <div class="rv"><time>Всегда</time><h3>Продажи</h3><p>Отвечает за&nbsp;60&nbsp;секунд, ведёт сделки, торгуется, закрывает возражения, выставляет счета</p></div>
-      <div class="rv"><time>Весь день</time><h3>CRM без напоминаний</h3><p>Этапы, поля, задачи и&nbsp;следующий шаг по&nbsp;каждому клиенту заполнены сами</p></div>
-      <div class="rv"><time>Сразу</time><h3>Вопрос к&nbsp;руководителю</h3><p>Новое уточняет у&nbsp;вас в&nbsp;Telegram, получает ответ и&nbsp;запоминает навсегда</p></div>
-      <div class="rv"><time>21:00</time><h3>Отчёт</h3><p>Вечерняя сводка: сколько диалогов, сделок и&nbsp;оплат, кто на&nbsp;подходе завтра</p></div>
-      <div class="rv"><time>Ночью</time><h3>Дежурство</h3><p>Ночные заявки тоже её: к&nbsp;утру у&nbsp;вас уже оплаты, а&nbsp;у&nbsp;конкурентов непрочитанные</p></div>
+      <div class="rv"><h3>Планёрка</h3><p>Присылает вам в&nbsp;Telegram план на&nbsp;день: кому дописать, кого вернуть, какие брони горят</p></div>
+      <div class="rv"><h3>Продажи</h3><p>Отвечает за&nbsp;60&nbsp;секунд, ведёт сделки, торгуется, закрывает возражения, выставляет счета</p></div>
+      <div class="rv"><h3>CRM без напоминаний</h3><p>Этапы, поля, задачи и&nbsp;следующий шаг по&nbsp;каждому клиенту заполнены сами</p></div>
+      <div class="rv"><h3>Вопрос к&nbsp;руководителю</h3><p>Новое уточняет у&nbsp;вас в&nbsp;Telegram, получает ответ и&nbsp;запоминает навсегда</p></div>
+      <div class="rv"><h3>Отчёт</h3><p>Вечерняя сводка: сколько диалогов, сделок и&nbsp;оплат, кто на&nbsp;подходе завтра</p></div>
+      <div class="rv"><h3>Дежурство</h3><p>Ночные заявки тоже её: к&nbsp;утру у&nbsp;вас уже оплаты, а&nbsp;у&nbsp;конкурентов непрочитанные</p></div>
     </div>
     <div class="vs rv">
       <div><b>Чат-бот</b><ul><li>Кнопки и&nbsp;меню</li><li>Шаблонные ответы</li><li>Теряет контекст</li><li>Сдаётся на&nbsp;возражениях</li></ul></div>
@@ -850,7 +867,7 @@ footer .legal{display:block!important;margin-top:36px;font-size:11px;opacity:.38
   </div></div>
   <div class="wrap">
     <div class="feat" style="margin-top:64px">
-      <div class="rv"><h3>Ваша Вера едина</h3><p>Клиент начал в&nbsp;Instagram, продолжил в&nbsp;WhatsApp - Вера помнит весь разговор</p></div>
+      <div class="rv"><h3>Вера всё видит</h3><p>Клиент начал в&nbsp;Instagram, продолжил в&nbsp;WhatsApp - Вера помнит весь разговор</p></div>
       <div class="rv"><h3>Живые данные</h3><p>Остатки по&nbsp;размерам, актуальные цены, пункты СДЭК и&nbsp;КП в&nbsp;PDF прямо из&nbsp;ваших систем</p></div>
       <div class="rv"><h3>Порядок в&nbsp;CRM</h3><p>Создаёт и&nbsp;двигает сделки, заполняет поля, ставит задачи и&nbsp;передаёт менеджеру горячего клиента с&nbsp;резюме</p></div>
       <div class="rv"><h3>Комментарии в&nbsp;продажи</h3><p>Отвечает под постами и&nbsp;уводит клиента в&nbsp;Direct по&nbsp;имени и&nbsp;с&nbsp;фото товара</p></div>
@@ -904,16 +921,16 @@ footer .legal{display:block!important;margin-top:36px;font-size:11px;opacity:.38
 <section id="tariffs" class="rule">
   <div class="wrap">
     <h2 class="rv">Прозрачные <span class="g">тарифы</span></h2>
-    <p class="lead rv">Считаем только ответы Веры. Интеграция в&nbsp;подарок</p>
+    <p class="lead rv">Считаем только ответы Веры<br><b class="gift">Интеграция в&nbsp;подарок</b></p>
     <div class="plans rv">
       <div class="plan"><h3>Старт</h3><div class="pr">25 000 ₽</div><div class="pm">в месяц · до 5 000 сообщений</div><div class="pl">Интеграция 29 000 ₽</div></div>
       <div class="plan hit"><h3>Бизнес</h3><div class="pr">39 000 ₽</div><div class="pm">в месяц · до 12 000 сообщений</div><div class="pl">Интеграция 39 000 ₽</div></div>
       <div class="plan"><h3>Поток</h3><div class="pr">59 000 ₽</div><div class="pm">в месяц · до 30 000 сообщений</div><div class="pl">Интеграция 59 000 ₽</div></div>
       <div class="plan"><h3>Империя</h3><div class="pr">89 000 ₽</div><div class="pm">в месяц · до 60 000 сообщений</div><div class="pl">Интеграция 89 000 ₽</div></div>
     </div>
-    <details class="rv"><summary>У меня сезонный бизнес или плавающий поток заявок</summary><p>15 000 ₽ в&nbsp;месяц + 3 ₽ за&nbsp;сообщение. Интеграция 29 000 ₽</p></details>
+    
     <div class="custom rv">
-      <p><b>Своя CRM, нестандартная воронка или особые задачи? Всё решим.</b> Проблем у&nbsp;нас нет, есть вопросы, которые нужно решить</p>
+      <p><b>Своя CRM, сезонный бизнес, плавающий поток заявок или особые задачи? Всё решим</b></p>
       <a class="btn btn-ghost" data-cta="tariffs_talk" href="https://t.me/altaioptima" target="_blank" rel="noopener">Обсудить с&nbsp;менеджером</a>
     </div>
   </div>
@@ -923,7 +940,7 @@ footer .legal{display:block!important;margin-top:36px;font-size:11px;opacity:.38
 <section id="team" class="rule">
   <div class="wrap">
     <h2 class="rv">У&nbsp;Веры есть <span class="g">крутая команда</span></h2>
-    <p class="lead rv">Оптимизируем бизнес со&nbsp;всех сторон с&nbsp;полным знанием дела. Шесть коллег берут финансы, склад, бухгалтерию, контент, поиск клиентов и&nbsp;договоры. Все работают на&nbsp;общих данных компании и&nbsp;передают друг другу задачи. Нажмите на&nbsp;пропуск, чтобы перевернуть его обратно</p>
+    <p class="lead rv">Комплексный подход к&nbsp;оптимизации ваших процессов благодаря команде профессионалов. Шесть коллег берут финансы, склад, бухгалтерию, контент, поиск клиентов и&nbsp;договоры. Все работают на&nbsp;общих данных компании и&nbsp;передают друг другу задачи. Нажмите на&nbsp;пропуск, чтобы перевернуть его обратно</p>
     <div class="badges">
       <div class="badge rv" tabindex="0"><div class="bi">
         <div class="bf"><div class="hole"></div><img src="assets/images/team/yakov.jpg" width="700" height="840" alt="Яков, ИИ-финансист Altai Optima" loading="lazy"><div class="bn"><b>Яков</b><span>Финансист</span></div><div class="bt">считает до копейки</div></div>
@@ -961,7 +978,7 @@ footer .legal{display:block!important;margin-top:36px;font-size:11px;opacity:.38
 <section id="winwin" class="rule">
   <div class="wrap">
     <h2 class="rv">Вместе с&nbsp;людьми, <span class="g">в&nbsp;помощь людям</span></h2>
-    <p class="lead rv">ИИ-сотрудники усиливают вашу команду. Ваши менеджеры крутые, а&nbsp;рутину теперь можно спокойно делегировать</p>
+    <p class="lead rv">Ваши менеджеры крутые, а&nbsp;рутину теперь можно спокойно делегировать</p><p class="wwbig rv">Win=win: <span class="g">человечность + технологичность</span></p>
     <div class="ww">
       <div class="rv"><div class="who">Команде</div><p>Уходят рутина, ночные смены и&nbsp;бесконечные таблицы. Люди решают сложное, общаются с&nbsp;ключевыми клиентами и&nbsp;растут</p></div>
       <div class="rv"><div class="who">Бизнесу</div><p>Рост без раздувания штата. Процессы работают 24/7, а&nbsp;нагрузка на&nbsp;ФОТ остаётся прежней с&nbsp;каждой новой задачей</p></div>
@@ -974,7 +991,7 @@ footer .legal{display:block!important;margin-top:36px;font-size:11px;opacity:.38
 <section id="trial" class="trial">
   <div class="wrap trial-grid">
     <div>
-      <h2>Попробуйте Веру <span class="g2">за&nbsp;0&nbsp;₽</span></h2>
+      <h2>Попробуйте Веру <span class="g2">за&nbsp;0&nbsp;<span class="rub">₽</span></span></h2>
       <p class="lead">Соберём Веру на&nbsp;данных вашей компании и&nbsp;пришлём ссылку: переписывайтесь с&nbsp;ней как клиент и&nbsp;как руководитель</p>
       <ol class="how">
         <li><div><b>Оставьте сайт и&nbsp;контакт</b>Хватит ссылки на&nbsp;сайт, Instagram или карточку на&nbsp;маркетплейсе</div></li>
@@ -991,12 +1008,12 @@ footer .legal{display:block!important;margin-top:36px;font-size:11px;opacity:.38
           <div class="f"><label for="trialName">Ваше имя</label><input id="trialName" name="name" required placeholder="Алексей"></div>
           <div class="f"><label for="trialSite">Сайт</label><input id="trialSite" name="site" required placeholder="example.ru"></div>
         </div>
-        <div class="f"><label>Где удобнее связаться</label>
+        <div class="f" style="display:none"><label>Где удобнее связаться</label>
           <input type="hidden" id="trialChannel" name="channel" value="Telegram">
           <div class="chs" id="chs"><button type="button" class="on">Telegram</button><button type="button">WhatsApp</button><button type="button">MAX</button></div>
         </div>
         <div class="f2">
-          <div class="f"><label for="trialContact" id="trialContactLabel">Ник или телефон в Telegram</label><input id="trialContact" name="contact" required placeholder="@username"></div>
+          <div class="f"><label for="trialContact" id="trialContactLabel">Ник в&nbsp;Telegram или телефон</label><input id="trialContact" name="contact" required placeholder="@username"></div>
           <div class="f"><label for="trialRef">Код партнёра (если есть)</label><input id="trialRef" name="ref" placeholder="-"></div>
         </div>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -1022,9 +1039,9 @@ footer .legal{display:block!important;margin-top:36px;font-size:11px;opacity:.38
     </div>
     <div class="rv">
       <div class="pnum">20%</div>
-      <p>с&nbsp;каждой оплаты клиента каждый месяц. Пассивный доход</p>
+      <p>с&nbsp;каждой оплаты клиента каждый месяц</p>
       <ul class="pfacts">
-        <li>Каждый месяц, пока Вера работает у&nbsp;клиента</li>
+        <li>Пассивный доход, пока Вера работает</li>
         <li>Вложений 0&nbsp;₽, потолка дохода нет</li>
         <li>Одна дата выплат - 11-е число</li>
         <li>Рекрутер, хедхантер, кадровое агентство или White Label</li>
