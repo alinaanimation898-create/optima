@@ -42,6 +42,7 @@
       emptyReply: 'Спасибо за обращение! Менеджер свяжется с вами.',
       handedOver: '🔔 Вера передала диалог менеджеру',
       handedOverText: 'Клиент не получает автоответ, чат встаёт на паузу, а менеджеру в Telegram приходит карточка:',
+      handedOverAfterReplyText: 'Чат встаёт на паузу, дальше отвечает менеджер. В Telegram ему приходит карточка:',
       handedOverHint: '💡 На демо-стенде чат не блокируется: можно продолжать.',
       escalation: '🔔 Симуляция эскалации менеджеру (Human-in-the-Loop)',
       escalationText: 'В боевом мессенджере диалог ставится на паузу, а в Telegram-бот команды отправляется карточка:',
@@ -79,6 +80,7 @@
       emptyReply: 'Thank you for your message! A manager will contact you.',
       handedOver: '🔔 Vera handed the chat over to a manager',
       handedOverText: 'The customer gets no automatic reply, the chat is paused, and the manager receives this card in Telegram:',
+      handedOverAfterReplyText: 'The chat is paused and the manager answers from here. They receive this card in Telegram:',
       handedOverHint: '💡 In this demo the chat stays open: you can keep writing.',
       escalation: '🔔 Simulated handover to a manager (Human-in-the-Loop)',
       escalationText: 'In a live messenger the chat is paused and the team’s Telegram bot receives this card:',
@@ -115,6 +117,13 @@
     return c ? '#' + c.map(function (x) { return ('0' + Math.round(x * k).toString(16)).slice(-2); }).join('') : h;
   }
   function time() { return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
+
+  // What Vera herself wrote on an escalated turn, '' when she stayed silent. The core sends her text, an empty line and
+  // its own note, which starts with ⏸️ (`escalation_display_in`); a question to a manager (`ASK_NOTE`) has no text of hers.
+  function handoffReply(text) {
+    var t = String(text || ''), i = t.lastIndexOf('⏸️');
+    return i > 0 ? t.slice(0, i).trim() : '';
+  }
 
   // The Human-in-the-Loop card the manager gets. The backend sends the real one (escalation.alert_preview, written
   // from the whole dialog); show it with demo-only bits (session id, internal channel name) cleaned up.
@@ -317,13 +326,16 @@
       }
       var history = view.history;
       c.hooks.onReply = function (d) {
-        // Escalation: Vera writes nothing, as in a real chat. The page explains what happened instead.
+        // Escalation: Vera writes a short handoff message or nothing, as the tenant's prompt says. The page then explains
+        // what happened.
         if (d.technical) {
+          var said = handoffReply(d.assistant_response);
+          if (said) lastAiRow = row('ai', bubble(VeraDemoChat.formatText(said)));
           var note = document.createElement('div');
           note.className = 'dp-esc';
           note.innerHTML = '<b>' + T.handedOver + '</b>' +
-            '<p>' + T.handedOverText + '</p>' +
-            '<pre>' + esc(escalationCard(lastUser, history, '', d.escalation)) + '</pre>' +
+            '<p>' + (said ? T.handedOverAfterReplyText : T.handedOverText) + '</p>' +
+            '<pre>' + esc(escalationCard(lastUser, history, said, d.escalation)) + '</pre>' +
             '<em>' + T.handedOverHint + '</em>';
           history.push(lastUser);
           st.appendChild(note);
