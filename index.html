@@ -840,7 +840,7 @@ html,body{overflow-x:clip}
   footer .logo img{margin:0 auto}
 }
 
-#trial .mw circle{fill:#fff}#trial .mw path{stroke:#fff}
+#trial .mw circle,#trial .mw path{fill:#fff}
 @media(max-width:600px){.badges *{font-size:12px!important;line-height:1.35!important}.badges h3,.badges b{font-size:14px!important}}
 
 /* правки 16 */
@@ -885,7 +885,7 @@ html,body{overflow-x:clip}
 .mw .flow{animation:mwflow 6s linear infinite}
 @keyframes mwflow{to{stroke-dashoffset:-100}}
 .mw .tw{animation:mwtw 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes mwtw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:.95;transform:scale(1.25)}}
+@keyframes mwtw{0%,100%{opacity:.2}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.mw .flow,.mw .tw{animation:none}}
 
 .mw{height:110px!important;top:-20px}
@@ -1387,18 +1387,19 @@ async function handleTrialSubmit(e){
   var secs=[].slice.call(document.querySelectorAll('section.rule')).filter(function(s){return !s.hidden});
   var x=0.05,rnd=Math.random;
   secs.forEach(function(sec,i){
-    var nx=(20+rnd()*40)/(sec.clientWidth||1000),W=sec.clientWidth||1000,H=110,pts='',k,N=70;
-    x=.45+rnd()*.45;var c1=(x-.1-rnd()*.15)*W,c2=(.05+rnd()*.25)*W;
-    var dd='',st='',gid='hg'+i;
+    var W=sec.clientWidth||1000,H=110,pts='',k;
+    var nx=(20+rnd()*40)/W;
+    x=.15+rnd()*.75;
+    var N=45+Math.floor(rnd()*50),amp=4+rnd()*14,fr=1+rnd()*3,sp=.03+rnd()*.07,spread=6+rnd()*14;
+    var c1=(x+(rnd()-.5)*.5)*W,c2=(rnd()*.5)*W;
     for(k=0;k<=N;k++){
-      var t=k/N,px=(1-t)*(1-t)*(1-t)*x*W+3*(1-t)*(1-t)*t*c1+3*(1-t)*t*t*c2+t*t*t*nx*W,py=10+(H-20)*(t*t*(3-2*t))+Math.sin(t*Math.PI*3+i)*9;
-      dd+=(k?'L':'M')+px.toFixed(1)+' '+py.toFixed(1);
-      if(rnd()<.32){var sx=px+(rnd()-.5)*34,sy=py+(rnd()-.5)*22,r=(.7+rnd()*1.6).toFixed(1);
-        st+='<circle class="tw" cx="'+sx.toFixed(1)+'" cy="'+sy.toFixed(1)+'" r="'+r+'" fill="url(#'+gid+')" style="animation-delay:'+(rnd()*4).toFixed(2)+'s;animation-duration:'+(2.5+rnd()*3).toFixed(2)+'s"/>'}
+      var t=k/N,px=(1-t)*(1-t)*(1-t)*x*W+3*(1-t)*(1-t)*t*c1+3*(1-t)*t*t*c2+t*t*t*nx*W;
+      var py=6+(H-14)*(t*t*(3-2*t))+Math.sin(t*Math.PI*fr+i)*amp+(rnd()-.5)*spread;
+      var r=(.5+rnd()*1.9*(0.4+t*.8)).toFixed(1),o=(.2+rnd()*.7).toFixed(2);
+      var tw=rnd()<.25?' class="tw" style="animation-delay:'+(rnd()*5).toFixed(2)+'s;animation-duration:'+(2+rnd()*4).toFixed(2)+'s"':'';
+      pts+='<circle'+tw+' cx="'+px.toFixed(0)+'" cy="'+py.toFixed(1)+'" r="'+r+'" fill="#3b82c4" opacity="'+o+'"/>';
+      if(rnd()<sp){var sx=px+(rnd()-.5)*40,sy=py+(rnd()-.5)*20,z=3+rnd()*4;pts+='<path class="tw" style="animation-delay:'+(rnd()*4).toFixed(2)+'s" d="M'+sx+' '+(sy-z)+'L'+(sx+z*.2)+' '+(sy-z*.2)+'L'+(sx+z)+' '+sy+'L'+(sx+z*.2)+' '+(sy+z*.2)+'L'+sx+' '+(sy+z)+'L'+(sx-z*.2)+' '+(sy+z*.2)+'L'+(sx-z)+' '+sy+'L'+(sx-z*.2)+' '+(sy-z*.2)+'Z" fill="#60b4ee"/>'}
     }
-    var pts='<defs><linearGradient id="'+gid+'" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="'+W+'" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset=".3" stop-color="#818cf8"/><stop offset=".55" stop-color="#e879f9"/><stop offset=".8" stop-color="#22d3ee"/><stop offset="1" stop-color="#60a5fa"/><animateTransform attributeName="gradientTransform" type="translate" values="-'+W*.4+' 0;'+W*.4+' 0;-'+W*.4+' 0" dur="14s" repeatCount="indefinite"/></linearGradient><filter id="f'+gid+'" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>'
-      +'<path d="'+dd+'" fill="none" stroke="url(#'+gid+')" stroke-width="16" stroke-linecap="round" opacity=".3" filter="url(#f'+gid+')"/>'
-      +'<path class="flow" d="'+dd+'" fill="none" stroke="url(#'+gid+')" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.5 7" opacity=".9"/>'+st;
     var d=document.createElement('div');d.className='mw';d.setAttribute('aria-hidden','true');
     d.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" style="overflow:visible">'+pts+'</svg>';
     sec.style.position='relative';sec.insertBefore(d,sec.firstChild);x=nx;
