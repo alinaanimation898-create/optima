@@ -1094,7 +1094,7 @@ footer .wrap>div:last-child a:hover{opacity:1}
       <p class="lead rv chat-cta" style="color:var(--ink)"><b>Напишите или наговорите ей сообщение.</b> Попробуйте возразить, поторговаться или сказать «ты скучная» - и&nbsp;посмотрите, как она выкрутится</p>
     </div>
     <div class="phone rv">
-      <div class="phone-head"><img src="assets/images/team/vera.jpg" width="700" height="840" alt=""><div><b>Вера</b><span>● онлайн, отвечает за&nbsp;секунды</span></div></div>
+      <div class="phone-head"><img src="assets/images/team/vera.jpg" width="700" height="840" alt="Вера, ИИ-продавец Altai Optima"><div><b>Вера</b><span>● онлайн, отвечает за&nbsp;секунды</span></div></div>
       <div id="liveChat"><p class="chat-wait">Подключаем Веру… Если чат долго грузится, напишите ей в&nbsp;<a href="https://t.me/altaioptima">Telegram</a></p></div>
     </div>
   </div>
@@ -1435,13 +1435,26 @@ window.addEventListener('load',function(){
 /* UTM: запоминаем метки входа, передаём в заявку и на партнёрскую страницу */
 var AO_UTM=(function(){
   var keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','yclid','gclid'],q=new URLSearchParams(location.search),u={};
+  keys.push('ysclid','fbclid');
   keys.forEach(function(k){if(q.get(k))u[k]=q.get(k).slice(0,100)});
-  try{if(Object.keys(u).length)sessionStorage.setItem('ao_utm',JSON.stringify(u));else u=JSON.parse(sessionStorage.getItem('ao_utm')||'{}')}catch(e){}
+  try{
+    var st=JSON.parse(localStorage.getItem('ao_utm')||'null');
+    if(st&&Date.now()-st.t>30*864e5)st=null;
+    if(Object.keys(u).length){if(!document.referrer||document.referrer.indexOf(location.host)<0)u.referrer=(document.referrer||'direct').slice(0,120);u.landing=location.pathname;localStorage.setItem('ao_utm',JSON.stringify({t:Date.now(),u:u}))}
+    else if(st)u=st.u;
+    else if(document.referrer&&document.referrer.indexOf(location.host)<0)u={referrer:document.referrer.slice(0,120)};
+  }catch(e){}
   if(u.utm_source){document.querySelectorAll('a[href^="partner.html"]').forEach(function(a){var url=new URL(a.getAttribute('href'),location.href);keys.forEach(function(k){if(u[k])url.searchParams.set(k,u[k])});a.href=url.pathname.split('/').pop()+url.search})}
   return u;
 })();
 var AO_LAST_CTA='';
-document.addEventListener('click',function(e){var a=e.target.closest('[data-cta]');if(a)AO_LAST_CTA=a.getAttribute('data-cta')});
+var AO_YM=0; /* номер счётчика Яндекс Метрики */
+function aoGoal(g,p){try{if(AO_YM&&window.ym)ym(AO_YM,'reachGoal',g,p||{});if(window.gtag)gtag('event',g,p||{})}catch(e){}}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('[data-cta]');if(a){AO_LAST_CTA=a.getAttribute('data-cta');aoGoal('cta_'+AO_LAST_CTA)}
+  var l=e.target.closest('a[href]');if(!l)return;var h=l.getAttribute('href');
+  if(/t\.me\//.test(h))aoGoal('click_telegram');else if(/wa\.me\//.test(h))aoGoal('click_whatsapp');else if(/^mailto:/.test(h))aoGoal('click_email');else if(/^tel:/.test(h))aoGoal('click_phone');
+});
 function aoUtmLine(){var parts=Object.keys(AO_UTM).map(function(k){return k+'='+AO_UTM[k]});if(AO_LAST_CTA)parts.push('cta='+AO_LAST_CTA);return parts.join('; ')}
 
 /* форма тест-драйва: тот же эндпоинт, что на текущем сайте (AltaiRef.sendLead, kind client_trial) */
@@ -1462,7 +1475,7 @@ async function handleTrialSubmit(e){
   var res=await window.AltaiRef.sendLead({kind:'client_trial',name:name,contact:contact,channel:channel,site:site,message:aoUtmLine(),website:f.website.value,ref:v('ref')});
   btn.disabled=false;btn.innerHTML=h;
   if(!res.ok){err.innerHTML=esc((res.data&&res.data.detail)||'Заявка застряла по дороге. Попробуйте ещё раз или напишите нам')+' <a class="link" href="'+tg+'" target="_blank" rel="noopener">Написать в Telegram</a>';err.hidden=false;return}
-  document.getElementById('trialTg').href=tg;f.hidden=true;document.getElementById('trialSuccess').hidden=false;
+  aoGoal('lead_trial',{source:AO_UTM.utm_source||'direct'});document.getElementById('trialTg').href=tg;f.hidden=true;document.getElementById('trialSuccess').hidden=false;
 }
 </script>
 <script src="assets/js/altai-consent.js?v=20261130" defer></script>
