@@ -49,7 +49,8 @@ function altaiRefCode() {
       tooShort: 'Слишком короткое сообщение — запишите ещё раз.',
       micDenied: 'Нет доступа к микрофону. Разрешите его в настройках браузера или напишите текстом.',
       micMissing: 'Микрофон не найден. Напишите текстом.',
-      micFailed: 'Не удалось включить запись. Напишите текстом.'
+      micFailed: 'Не удалось включить запись. Напишите текстом.',
+      handedOver: '⏸️ Диалог передан менеджеру: дальше отвечает он. В этом демо можно продолжать.'
     },
     en: {
       notFound: 'This demo was not found or is switched off.',
@@ -64,7 +65,8 @@ function altaiRefCode() {
       tooShort: 'The message is too short. Please record it again.',
       micDenied: 'No access to the microphone. Allow it in the browser settings or type your message.',
       micMissing: 'No microphone found. Please type your message.',
-      micFailed: 'Could not start recording. Please type your message.'
+      micFailed: 'Could not start recording. Please type your message.',
+      handedOver: '⏸️ The chat has been handed over to a manager, who answers from here. In this demo you can keep writing.'
     }
   };
   function textFor(lang) { return TEXT[lang] || TEXT.ru; }
@@ -127,6 +129,15 @@ function altaiRefCode() {
   }
 
   VeraDemoChat.formatText = formatText;
+  /**
+   * What Vera herself wrote on an escalated turn (`technical`), '' when she stayed silent. The core sends her text, an
+   * empty line and its own note, which starts with ⏸️ (`escalation_display_in`); a question to a manager (`ASK_NOTE`)
+   * has no text of hers.
+   */
+  VeraDemoChat.handoffReply = function (text) {
+    var t = String(text || ''), i = t.lastIndexOf('⏸️');
+    return i > 0 ? t.slice(0, i).trim() : '';
+  };
   VeraDemoChat.escapeHtml = escapeHtml;
 
   VeraDemoChat.prototype.setLang = function (lang) { this.lang = TEXT[lang] ? lang : 'ru'; this.text = TEXT[this.lang]; };
@@ -541,7 +552,13 @@ function altaiRefCode() {
       lastUserEl.appendChild(VeraDemoChat.createVoicePlayer(v, 'vdc'));
     };
     chat.hooks.onReply = function (d) {
-      if (d.technical) { add('note', formatText(d.assistant_response || '')); return; }
+      // Escalation: Vera's handoff message, if she wrote one, then the note (without her text the core's own note).
+      if (d.technical) {
+        var said = VeraDemoChat.handoffReply(d.assistant_response);
+        if (said) lastReplyEl = add('ai', '<b class="vdc-who">' + escapeHtml(who) + '</b>' + formatText(said));
+        add('note', formatText(said ? chat.text.handedOver : (d.assistant_response || '')));
+        return;
+      }
       lastReplyEl = add('ai', '<b class="vdc-who">' + escapeHtml(who) + '</b>' + formatText(d.assistant_response || ''));
     };
     chat.hooks.onTranscript = function (t) {

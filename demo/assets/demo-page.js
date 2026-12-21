@@ -118,13 +118,6 @@
   }
   function time() { return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
 
-  // What Vera herself wrote on an escalated turn, '' when she stayed silent. The core sends her text, an empty line and
-  // its own note, which starts with ⏸️ (`escalation_display_in`); a question to a manager (`ASK_NOTE`) has no text of hers.
-  function handoffReply(text) {
-    var t = String(text || ''), i = t.lastIndexOf('⏸️');
-    return i > 0 ? t.slice(0, i).trim() : '';
-  }
-
   // The Human-in-the-Loop card the manager gets. The backend sends the real one (escalation.alert_preview, written
   // from the whole dialog); show it with demo-only bits (session id, internal channel name) cleaned up.
   // Only if it is missing, fall back to a rough client-side guess (guessCard).
@@ -133,8 +126,8 @@
     if (LANG === 'en') return englishCard(userText, e);
     var p = String(e.alert_preview || '').trim();
     if (p) {
-      return p.replace(/(👤 Клиент:\s*)demo_[a-z0-9]+/i, '$1имя не указано')
-        .replace(/\s*\(demo_[a-z0-9]+\)/gi, '')
+      return p.replace(/(👤 Клиент:\s*)demo_[a-z0-9_.]+/i, '$1имя не указано')
+        .replace(/\s*\(demo_[a-z0-9_.]+\)/gi, '')
         .replace(/(📱 Канал:\s*)landing_demo\b/, '$1Виджет на сайте');
     }
     return guessCard(userText, history, reply, e.reason);
@@ -329,7 +322,7 @@
         // Escalation: Vera writes a short handoff message or nothing, as the tenant's prompt says. The page then explains
         // what happened.
         if (d.technical) {
-          var said = handoffReply(d.assistant_response);
+          var said = VeraDemoChat.handoffReply(d.assistant_response);
           if (said) lastAiRow = row('ai', bubble(VeraDemoChat.formatText(said)));
           var note = document.createElement('div');
           note.className = 'dp-esc';
