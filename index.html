@@ -1448,7 +1448,7 @@ var AO_UTM=(function(){
   return u;
 })();
 var AO_LAST_CTA='';
-var AO_YM=0; /* номер счётчика Яндекс Метрики */
+var AO_YM=115249583; /* номер счётчика Яндекс Метрики */
 function aoGoal(g,p){try{if(AO_YM&&window.ym)ym(AO_YM,'reachGoal',g,p||{});if(window.gtag)gtag('event',g,p||{})}catch(e){}}
 document.addEventListener('click',function(e){
   var a=e.target.closest('[data-cta]');if(a){AO_LAST_CTA=a.getAttribute('data-cta');aoGoal('cta_'+AO_LAST_CTA)}
@@ -1479,6 +1479,21 @@ async function handleTrialSubmit(e){
 }
 </script>
 <script src="assets/js/altai-consent.js?v=20261130" defer></script>
+<script>
+/* Яндекс Метрика: запускается только после согласия на аналитические cookie */
+(function(){
+  var on=false;
+  function load(){
+    if(on)return;on=true;
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
+      for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=115249583','ym');
+    ym(115249583,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true,params:window.AO_UTM||{}});
+  }
+  document.addEventListener('altai:cookie-consent',function(e){if(e.detail&&e.detail.analytics)load()});
+  document.addEventListener('DOMContentLoaded',function(){if(window.AltaiConsent&&AltaiConsent.analyticsAllowed())load()});
+})();
+</script>
 <script>
 (function(){
   /* сквозной млечный путь: от заголовка к заголовку через всю страницу */
