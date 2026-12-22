@@ -994,6 +994,7 @@ footer .wrap>div:last-child a:hover{opacity:1}
 #trialForm>h3{text-align:center}
 #tariffs .custom{grid-template-columns:1fr!important;grid-template-areas:"cq" "btn"!important;justify-items:center!important;text-align:center!important}
 #tariffs .custom .cq{text-align:center}
+@media(min-width:901px){#tariffs .custom .cq{max-width:none;white-space:nowrap}}
 #tariffs .custom .btn{margin-top:14px}
 
 /* SEO-подзаголовок в h1 */
@@ -1227,6 +1228,7 @@ footer .wrap>div:last-child a:hover{opacity:1}
         <label><span class="cl">Заявок в&nbsp;месяц <b id="cLv"></b></span><input type="range" id="cL" min="50" max="3000" step="50" value="400" aria-label="Заявок в месяц"></label>
         <label><span class="cl">Средний чек <b id="cCv"></b></span><input type="range" id="cC" min="1000" max="300000" step="1000" value="15000" aria-label="Средний чек"></label>
         <label><span class="cl">Из&nbsp;100 заявок покупают <b id="cKv"></b></span><input type="range" id="cK" min="1" max="60" step="1" value="15" aria-label="Конверсия в оплату"></label>
+        <p class="note">Считаем по&nbsp;нижней границе: Вера даёт +30-40% к&nbsp;конверсии. В&nbsp;среднем 10 ответов Веры на&nbsp;одну заявку</p>
       </div>
       <div class="res">
         <div><span class="rn" id="cG"></span><span class="rs">дополнительной выручки в&nbsp;месяц при +30% к&nbsp;конверсии</span></div>
@@ -1235,7 +1237,6 @@ footer .wrap>div:last-child a:hover{opacity:1}
         <a class="btn" data-cta="calc_trial" href="#trial">Проверить на&nbsp;моём бизнесе</a>
       </div>
     </div>
-    <p class="note rv">Считаем по&nbsp;нижней границе: Вера даёт +30-40% к&nbsp;конверсии. В&nbsp;среднем 10 ответов Веры на&nbsp;одну заявку</p>
   </div>
 </section>
 
