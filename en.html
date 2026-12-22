@@ -3939,11 +3939,14 @@
         }
         return;
       }
+      if (window.AltaiMetrika) AltaiMetrika.goal('lead_trial', { page: 'en.html' });
       if (successEl) successEl.classList.remove('hidden');
       setTimeout(function() {
         window.open(tgUrl, '_blank');
       }, 500);
     }
   </script>
+<script src="/assets/js/altai-consent.js?v=20261222" defer></script>
+<script src="/assets/js/altai-metrika.js?v=20261222" defer></script>
 </body>
 </html>

@@ -11,6 +11,34 @@
   var COOKIE = 'altai_cookie_consent';
   var base = (document.currentScript && document.currentScript.src || '').replace(/assets\/js\/.*$/, '');
   if (!base) base = location.origin + '/';
+  /* Texts by <html lang>; the legal documents themselves exist only in Russian. {x}..{/x} are links. */
+  var TEXT = {
+    ru: {
+      consent: 'Согласен(-на) на обработку персональных данных в соответствии с {policy}Политикой{/policy} и {doc}текстом согласия{/doc}',
+      mailing: 'Хочу получать новости и предложения (необязательно, {doc}условия{/doc})',
+      aria: 'Использование cookie',
+      notice: 'Сайт использует cookie для работы чата, учёта партнёрской ссылки и (с вашего согласия) статистики. Подробнее в {doc}Политике cookie{/doc}.',
+      necessary: 'Только необходимые', all: 'Принять'
+    },
+    en: {
+      consent: 'I agree to the processing of my personal data under the {policy}Privacy Policy{/policy} and the {doc}consent terms{/doc} (in Russian)',
+      mailing: 'Send me news and offers (optional, {doc}terms in Russian{/doc})',
+      aria: 'Use of cookies',
+      notice: 'This site uses cookies to run the chat, credit partner links and, with your consent, collect statistics. See the {doc}Cookie Policy{/doc} (in Russian).',
+      necessary: 'Necessary only', all: 'Accept'
+    },
+    ar: {
+      consent: 'أوافق على معالجة بياناتي الشخصية وفقاً لـ{policy}سياسة الخصوصية{/policy} و{doc}نص الموافقة{/doc} (بالروسية)',
+      mailing: 'أرغب في تلقي الأخبار والعروض (اختياري، {doc}الشروط بالروسية{/doc})',
+      aria: 'استخدام ملفات تعريف الارتباط',
+      notice: 'يستخدم الموقع ملفات تعريف الارتباط (cookie) لتشغيل الدردشة واحتساب روابط الشركاء، وللإحصاءات بعد موافقتك. التفاصيل في {doc}سياسة ملفات تعريف الارتباط{/doc} (بالروسية).',
+      necessary: 'الضرورية فقط', all: 'قبول'
+    }
+  };
+  var T = TEXT[(document.documentElement.lang || 'ru').slice(0, 2)] || TEXT.ru;
+  function fill(s, links) {
+    return s.replace(/\{(\w+)\}(.*?)\{\/\1\}/g, function (_, k, label) { return links[k] + label + '</a>'; });
+  }
   var F = {
     policy: base + 'privacy.html',
     policyDocx: base + 'files/3__Политика_обработки_персональных_данных.docx',
@@ -49,9 +77,9 @@
     box.className = 'space-y-2 pt-1 text-left';
     box.innerHTML =
       row(p + '-consent', 'consent', true,
-        'Согласен(-на) на обработку персональных данных в соответствии с <a href="' + F.policy + '" class="' + t.link + '">Политикой</a> и <a href="' + F.consent + '" download class="' + t.link + '">текстом согласия</a>', t) +
+        fill(T.consent, { policy: '<a href="' + F.policy + '" class="' + t.link + '">', doc: '<a href="' + F.consent + '" download class="' + t.link + '">' }), t) +
       row(p + '-mailing', 'mailing_consent', false,
-        '<span class="opacity-90">Хочу получать новости и предложения (необязательно, <a href="' + F.mailing + '" download class="' + t.link + '">условия</a>)</span>', t);
+        '<span class="opacity-90">' + fill(T.mailing, { doc: '<a href="' + F.mailing + '" download class="' + t.link + '">' }) + '</span>', t);
     var btn = form.querySelector('button[type="submit"], [id$="SubmitBtn"], #p-submit');
     var anchor = btn ? (btn.closest('div') && btn.closest('div').parentNode === form ? btn.closest('div') : btn) : null;
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor); else form.appendChild(box);
@@ -75,11 +103,11 @@
     var b = document.createElement('div');
     b.id = 'altai-cookie-notice';
     b.setAttribute('role', 'dialog');
-    b.setAttribute('aria-label', 'Использование cookie');
+    b.setAttribute('aria-label', T.aria);
     b.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:640px;margin:0 auto;background:#fff;color:#334155;border:1px solid #cbd5e1;border-radius:16px;box-shadow:0 10px 40px rgba(2,132,199,.18);padding:14px 16px;font:13px/1.45 Inter,system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:10px;align-items:center';
-    b.innerHTML = '<div style="flex:1 1 280px">Сайт использует cookie для работы чата, учёта партнёрской ссылки и (с вашего согласия) статистики. Подробнее в <a href="' + F.cookies + '" style="color:#0284c7;text-decoration:underline">Политике cookie</a>.</div>' +
-      '<div style="display:flex;gap:8px;flex:0 0 auto"><button type="button" data-v="necessary" style="padding:8px 14px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-weight:600;cursor:pointer">Только необходимые</button>' +
-      '<button type="button" data-v="all" style="padding:8px 14px;border-radius:10px;border:0;background:#0284c7;color:#fff;font-weight:700;cursor:pointer">Принять</button></div>';
+    b.innerHTML = '<div style="flex:1 1 280px">' + fill(T.notice, { doc: '<a href="' + F.cookies + '" style="color:#0284c7;text-decoration:underline">' }) + '</div>' +
+      '<div style="display:flex;gap:8px;flex:0 0 auto"><button type="button" data-v="necessary" style="padding:8px 14px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-weight:600;cursor:pointer">' + T.necessary + '</button>' +
+      '<button type="button" data-v="all" style="padding:8px 14px;border-radius:10px;border:0;background:#0284c7;color:#fff;font-weight:700;cursor:pointer">' + T.all + '</button></div>';
     b.addEventListener('click', function (e) {
       var v = e.target && e.target.getAttribute && e.target.getAttribute('data-v');
       if (!v) return;

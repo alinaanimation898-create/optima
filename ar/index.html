@@ -1317,6 +1317,10 @@ footer{
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
 }
+/* согласия в форме */
+#trialForm [data-altai-consent] label{display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:400;line-height:1.6;margin-bottom:10px}
+#trialForm [data-altai-consent] input{flex:0 0 auto;width:18px;height:18px;margin:2px 0 0;padding:0}
+#trialForm [data-altai-consent] a{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -1538,7 +1542,7 @@ footer{
     </div>
 
     <div class="trial-form-card">
-      <form id="trialForm">
+      <form id="trialForm" data-ao-goal="lead_trial">
         <label>الاسم
           <input type="text" name="name" placeholder="مثال: طارق المنصور" required autocomplete="name">
         </label>
@@ -2107,5 +2111,7 @@ footer{
   window.addEventListener("scroll", checkFooterOverlap, { passive: true });
 })();
 </script>
+<script src="/assets/js/altai-consent.js?v=20261222" defer></script>
+<script src="/assets/js/altai-metrika.js?v=20261222" defer></script>
 </body>
 </html>

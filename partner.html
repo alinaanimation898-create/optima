@@ -3397,6 +3397,7 @@ document.querySelectorAll('#tfBox .tf-tab').forEach(function(b){b.addEventListen
         });
 
         if (res.ok && res.data && res.data.handoff) {
+          if (window.AltaiMetrika) await AltaiMetrika.goalWait('lead_partner');
           window.location.href = window.AltaiRef.portalUrl() + '/login?handoff=' + encodeURIComponent(res.data.handoff);
           return;
         }
@@ -4086,4 +4087,6 @@ document.addEventListener('DOMContentLoaded', () => {
   </script>
 
 
+<script src="/assets/js/altai-consent.js?v=20261222" defer></script>
+<script src="/assets/js/altai-metrika.js?v=20261222" defer></script>
 </body></html>
