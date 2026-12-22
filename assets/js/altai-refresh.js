@@ -11,15 +11,15 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   /* ---------- Тарифы (единый источник цифр) ---------- */
-  var SETUP = 29000; // минимальный запуск (Старт). Запуск по тарифу - поле setup
+  var SETUP = 25000; // минимальный запуск (Старт). Запуск по тарифу - поле setup
   var TARIFFS_RU = [
-    { name: 'Старт', upTo: 5000, price: 25000, setup: 29000 },
+    { name: 'Старт', upTo: 5000, price: 25000, setup: 25000 },
     { name: 'Бизнес', upTo: 12000, price: 39000, setup: 39000 },
     { name: 'Поток', upTo: 30000, price: 59000, setup: 59000 },
     { name: 'Империя', upTo: Infinity, price: 89000, setup: 89000 }
   ];
   var TARIFFS_EN = [
-    { name: 'Starter', upTo: 5000, price: 25000, setup: 29000 },
+    { name: 'Starter', upTo: 5000, price: 25000, setup: 25000 },
     { name: 'Business', upTo: 12000, price: 39000, setup: 39000 },
     { name: 'Stream', upTo: 30000, price: 59000, setup: 59000 },
     { name: 'Enterprise', upTo: Infinity, price: 89000, setup: 89000 }

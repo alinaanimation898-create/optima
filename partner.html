@@ -992,7 +992,7 @@ input[name="c-sub"]:checked + div .text-\[10px\] {
           </h3>
           <div class="flex flex-col items-start sm:items-end gap-1 font-inter">
             <div class="text-xs sm:text-sm text-sky-600 font-semibold font-inter">
-              Запуск <strong class="font-extrabold text-sky-700">от 29&nbsp;000&nbsp;₽</strong> разово (включает 1-й&nbsp;месяц) + ежемесячная&nbsp;подписка
+              Запуск <strong class="font-extrabold text-sky-700">от 25&nbsp;000&nbsp;₽</strong> разово (включает 1-й&nbsp;месяц) + ежемесячная&nbsp;подписка
             </div>
             <div class="flex items-center gap-1.5 text-xs text-slate-600 font-medium">
               <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
@@ -1715,7 +1715,7 @@ input[name="c-sub"]:checked + div .text-\[10px\] {
   </div>
 </div>
 <script>
-(function(){var T=[[29000,25000],[39000,39000],[59000,59000],[89000,89000]];
+(function(){var T=[[25000,25000],[39000,39000],[59000,59000],[89000,89000]];
 function f(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0₽'}
 function s(i){var L=T[i][0],M=T[i][1],g=function(id){return document.getElementById(id)};
 g('tfL').textContent=f(L);g('tfM').textContent=f(M);
@@ -2798,7 +2798,7 @@ document.querySelectorAll('#tfBox .tf-tab').forEach(function(b){b.addEventListen
     }
 
     /* ---------- КАЛЬКУЛЯТОР ДОХОДА (прозрачный расчет) ---------- */
-    const LAUNCH_PRICES = { 25000: 29000, 39000: 39000, 59000: 59000, 89000: 89000 };
+    const LAUNCH_PRICES = { 25000: 25000, 39000: 39000, 59000: 59000, 89000: 89000 };
     const CHURN = 0.05;
     const TEAM1_RATE = 0.12 * 0.25, TEAM2_RATE = 0.12 * 0.15; // доля агентства от процента рекрутеров команды
     const RATES = {
@@ -3242,7 +3242,7 @@ document.querySelectorAll('#tfBox .tf-tab').forEach(function(b){b.addEventListen
         } else if (lower.includes('скидк') || lower.includes('дешев') || lower.includes('дорого')) {
           replyText = 'Прекрасно понимаю вопрос бюджета. Но давайте сопоставим: один штатный менеджер обходится компании от 80 000 ₽ в месяц и пропускает ночные лиды. Вера стоит от 25 000 ₽, отвечает за 2 секунды 24/7 и окупается за первые 2 недели.';
         } else if (lower.includes('стоим') || lower.includes('цен') || lower.includes('тариф')) {
-          replyText = 'Стоимость запуска зависит от тарифа - от 29 000 ₽ («Старт») до 89 000 ₽ («Империя»), включая первый месяц. Ежемесячные тарифы начинаются от 25 000 ₽ за 5 000 сообщений в месяц до 89 000 ₽ за 60 000 сообщений. Перед запуском соберём демо Веры на вашем бизнесе.';
+          replyText = 'Стоимость запуска зависит от тарифа - от 25 000 ₽ («Старт») до 89 000 ₽ («Империя»), включая первый месяц. Ежемесячные тарифы начинаются от 25 000 ₽ за 5 000 сообщений в месяц до 89 000 ₽ за 60 000 сообщений. Перед запуском соберём демо Веры на вашем бизнесе.';
         } else if (lower.includes('crm') || lower.includes('1с') || lower.includes('интеграц') || lower.includes('амо') || lower.includes('битрикс')) {
           replyText = 'Вера бесшовно интегрируется с amoCRM, Битрикс24, 1С, МойСклад и Google Таблицами. Автоматически создает сделку, квалифицирует лид, проставляет теги и ставит задачу менеджеру.';
         } else {
