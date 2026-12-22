@@ -288,6 +288,23 @@ td:last-child,th:last-child{color:var(--sky);font-weight:700}
 .plan h3{margin-bottom:18px}
 .plan .pr{font:800 28px/1 var(--head)}
 .plan .pm{font-size:14px;color:var(--mute);margin:10px 0 22px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;margin-top:56px;align-items:start}
+.calc label{display:block;margin-bottom:34px}
+.calc .cl{display:flex;justify-content:space-between;gap:16px;font-size:16px;color:var(--ink-2);margin-bottom:12px}
+.calc .cl b{color:var(--ink);font-weight:700;white-space:nowrap}
+.calc input[type=range]{width:100%;accent-color:var(--sky);height:24px;cursor:pointer}
+.calc .res div{border-top:1px solid var(--line);padding:22px 0}
+.calc .res div:first-child{border-top:0;padding-top:0}
+.calc .rn{display:block;font:800 clamp(28px,3vw,40px)/1.1 var(--head);color:var(--sky);margin-bottom:6px}
+.calc .rs{font-size:15px;color:var(--mute)}
+.calc .btn{margin-top:14px}
+.diy{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px;margin-top:56px}
+.diy li{border-top:1px solid var(--line);padding:22px 0 30px}
+.diy b{display:block;font-size:18px;margin-bottom:8px}
+.diy p{font-size:16px;color:var(--ink-2);line-height:1.55}
+.diy-end{font-size:clamp(20px,1.8vw,24px);font-weight:600;margin-top:28px;max-width:44ch}
+.diy-end+.btn{margin-top:28px}
+@media(max-width:900px){.calc{grid-template-columns:1fr;gap:20px}.diy{grid-template-columns:1fr}}
 .plans-note{font-size:15px;color:var(--mute);margin:14px 0 0}
 .plan .pl{line-height:1.6;font-size:15px;color:var(--ink-2);border-top:1px solid currentColor;padding-top:14px}
 details{margin-top:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -1201,6 +1218,40 @@ footer .wrap>div:last-child a:hover{opacity:1}
 </section>
 
 <!-- ТАРИФЫ -->
+<section id="calc" class="rule">
+  <div class="wrap">
+    <h2 class="rv">Сколько принесёт <span class="g">Вера</span></h2>
+    <p class="lead rv">Подвиньте ползунки под свой бизнес</p>
+    <div class="calc rv">
+      <div>
+        <label><span class="cl">Заявок в&nbsp;месяц <b id="cLv"></b></span><input type="range" id="cL" min="50" max="3000" step="50" value="400" aria-label="Заявок в месяц"></label>
+        <label><span class="cl">Средний чек <b id="cCv"></b></span><input type="range" id="cC" min="1000" max="300000" step="1000" value="15000" aria-label="Средний чек"></label>
+        <label><span class="cl">Из&nbsp;100 заявок покупают <b id="cKv"></b></span><input type="range" id="cK" min="1" max="60" step="1" value="15" aria-label="Конверсия в оплату"></label>
+      </div>
+      <div class="res">
+        <div><span class="rn" id="cG"></span><span class="rs">дополнительной выручки в&nbsp;месяц при +30% к&nbsp;конверсии</span></div>
+        <div><span class="rn" id="cT"></span><span class="rs" id="cTs"></span></div>
+        <div><span class="rn" id="cP"></span><span class="rs">окупится первый месяц</span></div>
+        <a class="btn" data-cta="calc_trial" href="#trial">Проверить на&nbsp;моём бизнесе</a>
+      </div>
+    </div>
+    <p class="note rv">Считаем по&nbsp;нижней границе: Вера даёт +30-40% к&nbsp;конверсии. В&nbsp;среднем 10 ответов Веры на&nbsp;одну заявку</p>
+  </div>
+</section>
+
+<script>
+(function(){var P=[['Старт',5000,25000],['Бизнес',12000,39000],['Поток',30000,59000],['Империя',60000,89000]];
+var $=function(i){return document.getElementById(i)},f=function(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')};
+function d(n){n=Math.max(1,Math.ceil(n));var m=n%10,h=n%100;return n+'\u00a0'+(m==1&&h!=11?'день':m>=2&&m<=4&&(h<12||h>14)?'дня':'дней')}
+function r(){var L=+$('cL').value,C=+$('cC').value,K=+$('cK').value/100,msg=L*10,p=P[3];
+for(var i=0;i<P.length;i++)if(msg<=P[i][1]){p=P[i];break}
+var g=L*K*.3*C;$('cLv').textContent=f(L);$('cCv').textContent=f(C)+'\u00a0₽';$('cKv').textContent=Math.round(K*100);
+$('cG').textContent='+'+f(g)+'\u00a0₽';$('cT').textContent=p[0];
+$('cTs').textContent=(msg>60000?'и пакеты сообщений: ':'')+'подписка '+f(p[2])+'\u00a0₽ в\u00a0месяц, около '+f(msg)+' ответов Веры';
+var dd=g>0?p[2]/(g/30):1e9;$('cP').textContent=dd<=1?'за 1 день':dd<=90?'за '+d(dd):'дольше 3 месяцев';}
+['cL','cC','cK'].forEach(function(i){$(i).addEventListener('input',r)});r()})();
+</script>
+
 <section id="tariffs" class="rule">
   <div class="wrap">
     <h2 class="rv">Прозрачные <span class="g">тарифы</span></h2>
@@ -1220,6 +1271,24 @@ footer .wrap>div:last-child a:hover{opacity:1}
     </div>
   </div>
 </section>
+
+<section id="diy" class="rule">
+  <div class="wrap">
+    <h2 class="rv">Соберёте сами? <span class="g">Можно)</span></h2>
+    <p class="lead rv">Бота за&nbsp;выходные соберёт любой. Вот что останется сделать, чтобы он продавал</p>
+    <ul class="diy rv">
+      <li><b>Научить товару</b><p>ChatGPT отвечает красиво, но&nbsp;про ваши цены, остатки и&nbsp;сроки знает только то, что вы&nbsp;загрузите и&nbsp;будете обновлять</p></li>
+      <li><b>Подключить каналы</b><p>У&nbsp;WhatsApp, Instagram, Telegram, Авито и&nbsp;MAX свои правила. За&nbsp;ошибку в&nbsp;рассылке номер блокируют</p></li>
+      <li><b>Связать с&nbsp;CRM</b><p>Чтобы сделка двигалась сама, а&nbsp;то, что вписали люди, оставалось на&nbsp;месте</p></li>
+      <li><b>Запретить выдумывать</b><p>Только факты компании, а&nbsp;всё новое уточнять у&nbsp;команды</p></li>
+      <li><b>Следить каждый день</b><p>Модели обновляются, площадки меняют правила, кто-то должен за&nbsp;этим смотреть</p></li>
+      <li><b>Отвечать за&nbsp;данные</b><p>Персональные данные клиентов, 152-ФЗ, сервер в&nbsp;России и&nbsp;NDA</p></li>
+    </ul>
+    <p class="diy-end rv">Вера - это месяцы работы команды над&nbsp;всем этим. Готова за&nbsp;3&nbsp;дня</p>
+    <a class="btn rv" data-cta="diy_trial" href="#trial">Сравните сами: дайте ей&nbsp;сайт</a>
+  </div>
+</section>
+
 
 <!-- 3. КОМАНДА ПОДРОБНО -->
 <section id="team" class="rule">
