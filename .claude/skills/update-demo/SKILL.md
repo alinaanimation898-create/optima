@@ -1,37 +1,24 @@
 ---
 name: update-demo
 description: >-
-  Update an existing ALTAI Optima demo tenant: pull its knowledge base and presentation into demo/<id>/, edit them
-  (by instruction or from new materials), review the diff, push and smoke test.
-  Demo tenants only. Use when asked to "обнови демо", "поправь базу знаний демо X", "update demo <id>".
+  Retired: existing demo tenants are updated with the partner demo builder (the ALTAI Optima MCP connector in regular
+  Claude chat, or the build-demo skill). Use when asked to "обнови демо", "поправь базу знаний демо X", "update demo <id>":
+  follow the pointer below.
 ---
 
-# update-demo
+# update-demo (retired)
 
-Same demo key as the partner demo builder (`~/.config/altai/demo_api_key_<env>` or `ALTAI_DEMO_API_KEY`, `--env stage|prod`).
-Run from the **root of the optima repo**. Demo tenants only: the API returns 403 for anything else.
+Demos of Vera are changed only with the partner demo builder (ALTAI #683). The server refuses changes from the scripts that
+lived here (HTTP 426, nothing is saved); old copies of them can only read. Use one of these:
+- **Regular Claude chat:** the ALTAI Optima connector (partner portal → «Демо»), then ask «обнови демо <название>». It is always up to
+  date.
+- **Terminal agent:** the `build-demo` skill, installed in `~/.altai/demo-builder/`. Not installed: follow
+  `https://altai-optima-media.s3.eu-north-1.amazonaws.com/partners/demo-builder/START.md`. Then follow «Updating a demo» in its
+  `SKILL.md`: `pull` also downloads demos you did not build, `update --presentation-only` changes only the look and the greeting.
 
-```bash
-S=.claude/skills/update-demo/scripts/update_demo.py
-python3 $S list                       # demo tenants you can manage
-python3 $S pull  <id>                 # -> demo/<id>/kb.json, presentation.json
-# ... edit the files (see below) ...
-python3 $S diff  <id>                 # review what will change
-python3 $S push  <id>                 # KB + presentation
-python3 $S smoke <id> "Сколько стоит доставка?"
-```
-
-## Editing
-- `kb.json`: `prompt_modules[]` (`company_context` is the main text) and optional `knowledge_nodes[]`
-  (`path`, `title`, `tier` L0/L1/L2, `summary`, `content`, `high_confidence_triggers`). Keep facts verifiable; remove invented prices.
-- `presentation.json`: `display_name`, `welcome_message`, `suggested_questions` (keep empty: demos never show question chips), `accent_color`, `logo_url`,
-  `avatar_url`, `tagline`, `hero_description`, `placeholder_text`, `site_url`. URLs must be http(s).
-- Items missing from `kb.json` stay live unless you push with `--prune`.
-
-## Synced copies
-If `pull` prints that the tenant is synced from another tenant (`source_tenant_id`), KB edits are overwritten by the next
-sync (hourly). `push` then skips the KB and updates only the presentation; ask David to edit the source tenant instead.
-
-## After pushing
-The instant URL `https://optima.altaiweb.online/demo/?t=<id>` always reflects the live presentation. There is no page
-to rebuild or commit (static pages `demo/<id>/` were dropped, #380).
+## Keep build-demo up to date
+- **When:** before every new demo and before every update of a demo.
+- **How:** `python3 -I ~/.altai/demo-builder/sync.py`, then read `~/.altai/demo-builder/SKILL.md` again.
+- **Installed version:** `python3 -I ~/.altai/demo-builder/scripts/push_demo.py version` (a copy that does not know this
+  command is out of date).
+- **The server says the skill is out of date (HTTP 426):** nothing was saved; run the sync and repeat the change.
