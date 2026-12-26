@@ -16,13 +16,14 @@ Unused files (stray site copies, old logo/avatar/font variants, one-off docs) we
 - `demo/index.html?t=<id>`: generic instant demo for any demo tenant. Page = `demo/assets/demo-page.{css,js}` (two-column intro + chat, accent/avatar/name/placeholder/questions from `/demo/config`) plus legacy extras from `demo/assets/brands.json` (hero photo, footer logo, integrations list, white background; images in `demo/assets/brand/`). New demos get the default intro; add a `brands.json` entry for a richer look.
 - **No static demo pages** (dropped 2026-11, root issue #380, epic #357 decision 4): the only demo link is `demo/?t=<id>`. The old `demo/<id>/index.html` files (adiam, aerotur, cifra_broker, foreignpay, holodi_msk, paritetbank, paydigital, radisson_ulyanovsk, rhz, senat, stratoplan) are tiny redirect stubs to `../?t=<id>` (keeps other query params and the hash; GitHub Pages has no server-side redirects, `404.html` redirects `/demo/<id>` only for dirs that do not exist). Do not add new `demo/<id>/index.html`; `generate.py`, `_template/` and `demo.json` are gone. Old per-page overrides (`hero_text`, `brand_name`, `accent`) are not applied by the instant page: put them in the tenant presentation (`hero_description`, `display_name`, `accent_color`) or `brands.json`.
 - The landing Tallora case runs on `tallora_landing_demo` (read-only copy of `tallora`, synced hourly by the backend).
-- Skills (plain Python 3 stdlib, work for Claude Code and Antigravity): `.claude/skills/update-demo` (new demos: the ALTAI partner demo builder; `create-demo` is a retired pointer).
-  They use a personal demo key (`~/.config/altai/demo_api_key_prod` / `_stage` or `ALTAI_DEMO_API_KEY`, never committed) and only the
-  `/api/v1/demo-admin/*` API, which refuses live tenants. `--env stage` for experiments.
-- Working files per demo: `demo/<id>/{kb.json,presentation.json}` (written by update-demo; the folder is public on GitHub Pages, so do not commit new ones). No git step for a new demo: the instant link works at once.
+- Demos are created and changed only with the partner demo builder: the ALTAI Optima connector in Claude chat or the `build-demo`
+  skill (`~/.altai/demo-builder/`, source `demo-builder/` in the root repo). The skills here, `create-demo` and `update-demo`, are
+  retired pointers to it, and core refuses changes from their old scripts (root #683). No git step for a new demo: the instant
+  link works at once. `demo/<id>/{kb.json,presentation.json}` are leftovers of the old skills; the folder is public on GitHub
+  Pages, so do not commit new ones.
 
 ## SQL refill when the demo key is unavailable
-The normal path is always `update-demo` / the `/api/v1/demo-admin/*` API. If the personal demo key is not available, a
+The normal path is always the `build-demo` skill or the connector. If the personal demo key is not available, a
 demo tenant's KB and prompt can be refilled by SQL on the server (root repo issue #71). This is a **prod data write:
 ask David each time, run it by hand, never from a script that loops over tenants.**
 - Tables (`altai-core/src/db.rs`): `knowledge_nodes` (`tenant_id`, `path`, `title`, `tier`, `summary`, `content`,
